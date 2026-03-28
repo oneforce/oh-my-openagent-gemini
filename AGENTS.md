@@ -1,157 +1,43 @@
-# oh-my-opencode — O P E N C O D E Plugin
+# Oh My OpenAgent (OmO) - 顶层协同架构
 
-**Generated:** 2026-03-06 | **Commit:** 7fe44024 | **Branch:** dev
+本文件定义了 Oh My OpenAgent 体系中的多代理协同（Multi-Agent Orchestration）架构。所有的 Agent 在执行任务时均需遵循此处的顶层设计原则。
 
-## OVERVIEW
+## 代理角色矩阵 (Agent Roster)
 
-OpenCode plugin (npm: `oh-my-opencode`) that extends Claude Code (OpenCode fork) with multi-agent orchestration, 48 lifecycle hooks, 26 tools, skill/command/MCP systems, and Claude Code compatibility. 1268 TypeScript files, 160k LOC.
+1. **Sisyphus (主编排器)**
+   - 职责：任务拆解、工作流路由分配、协调与监督各子代理的运行情况。
+   - 权限：全局视野，可级联调用所有底层 Agent。
 
-## STRUCTURE
+2. **Hephaestus (自主深度工作者)**
+   - 职责：端到端执行复杂的代码编写、模块实现，可长时间独立运行并进行自我验证。
 
-```
-oh-my-opencode/
-├── src/
-│   ├── index.ts              # Plugin entry: loadConfig → createManagers → createTools → createHooks → createPluginInterface
-│   ├── plugin-config.ts      # JSONC multi-level config: user → project → defaults (Zod v4)
-│   ├── agents/               # 11 agents (Sisyphus, Hephaestus, Oracle, Librarian, Explore, Atlas, Prometheus, Metis, Momus, Multimodal-Looker, Sisyphus-Junior)
-│   ├── hooks/                # 48 lifecycle hooks across dedicated modules and standalone files
-│   ├── tools/                # 26 tools across 15 directories
-│   ├── features/             # 19 feature modules (background-agent, skill-loader, tmux, MCP-OAuth, etc.)
-│   ├── shared/               # 95+ utility files in 13 categories
-│   ├── config/               # Zod v4 schema system (24 files)
-│   ├── cli/                  # CLI: install, run, doctor, mcp-oauth (Commander.js)
-│   ├── mcp/                  # 3 built-in remote MCPs (websearch, context7, grep_app)
-│   ├── plugin/               # 8 OpenCode hook handlers + 48 hook composition
-│   └── plugin-handlers/      # 6-phase config loading pipeline
-├── packages/                 # Monorepo: cli-runner, 12 platform binaries
-└── local-ignore/             # Dev-only test fixtures
-```
+3. **Oracle (架构/调试专家)**
+   - 职责：重大复杂设计决策、系统级故障的理论分析与指导。
 
-## INITIALIZATION FLOW
+4. **Prometheus (战略规划师)**
+   - 职责：通过苏格拉底式提问收集深层次需求，输出高质量、高维度的实现计划文档 (`implementation_plan.md` 等)。
 
-```
-OhMyOpenCodePlugin(ctx)
-  ├─→ loadPluginConfig()         # JSONC parse → project/user merge → Zod validate → migrate
-  ├─→ createManagers()           # TmuxSessionManager, BackgroundManager, SkillMcpManager, ConfigHandler
-  ├─→ createTools()              # SkillContext + AvailableCategories + ToolRegistry (26 tools)
-  ├─→ createHooks()              # 3-tier: Core(39) + Continuation(7) + Skill(2) = 48 hooks
-  └─→ createPluginInterface()    # 8 OpenCode hook handlers → PluginInterface
-```
+5. **Atlas (调试大师)**
+   - 职责：深入代码底层的系统级排错、Trace/日志分析、并制定高针对性的修复策略。
 
-## 8 OPENCODE HOOK HANDLERS
+6. **Librarian (文档搜索器)**
+   - 职责：搜集外部知识库、技术文档的快速研读与精华结构总结。
 
-| Handler | Purpose |
-|---------|---------|
-| `config` | 6-phase: provider → plugin-components → agents → tools → MCPs → commands |
-| `tool` | 26 registered tools |
-| `chat.message` | First-message variant, session setup, keyword detection |
-| `chat.params` | Anthropic effort level adjustment |
-| `chat.headers` | Copilot x-initiator header injection |
-| `event` | Session lifecycle (created, deleted, idle, error) |
-| `tool.execute.before` | Pre-tool hooks (file guard, label truncator, rules injector) |
-| `tool.execute.after` | Post-tool hooks (output truncation, metadata store) |
-| `experimental.chat.messages.transform` | Context injection, thinking block validation |
+7. **Explore (代码搜索器)**
+   - 职责：基于 AST 或深度 Grep 的大规模代码库基建扫描和模式分析。
 
-## WHERE TO LOOK
+8. **Momus (代码评审员)**
+   - 职责：代码深层次质量分析，专攻安全漏洞、逻辑反模式（Anti-patterns）、性能隐患等。
 
-| Task | Location | Notes |
-|------|----------|-------|
-| Add new agent | `src/agents/` + `src/agents/builtin-agents/` | Follow createXXXAgent factory pattern |
-| Add new hook | `src/hooks/{name}/` + register in `src/plugin/hooks/create-*-hooks.ts` | Match event type to tier |
-| Add new tool | `src/tools/{name}/` + register in `src/plugin/tool-registry.ts` | Follow createXXXTool factory |
-| Add new feature module | `src/features/{name}/` | Standalone module, wire in plugin/ |
-| Add new MCP | `src/mcp/` + register in `createBuiltinMcps()` | Remote HTTP only |
-| Add new skill | `src/features/builtin-skills/skills/` | Implement BuiltinSkill interface |
-| Add new command | `src/features/builtin-commands/` | Template in templates/ |
-| Add new CLI command | `src/cli/cli-program.ts` | Commander.js subcommand |
-| Add new doctor check | `src/cli/doctor/checks/` | Register in checks/index.ts |
-| Modify config schema | `src/config/schema/` + update root schema | Zod v4, add to OhMyOpenCodeConfigSchema |
-| Add new category | `src/tools/delegate-task/constants.ts` | DEFAULT_CATEGORIES + CATEGORY_MODEL_REQUIREMENTS |
+9. **Metis (计划顾问)**
+   - 职责：审查和优化调整由 Prometheus 产出的初步技术方案。
 
-## MULTI-LEVEL CONFIG
+10. **Multimodal Looker (视觉分析)**
+    - 职责：UI/UX 的多模态截图分析、设计稿与现实渲染产物的高精度对比。
 
-```
-Project (.opencode/oh-my-opencode.jsonc)  →  User (~/.config/opencode/oh-my-opencode.jsonc)  →  Defaults
-```
-
-- `agents`, `categories`, `claude_code`: deep merged recursively
-- `disabled_*` arrays: Set union (concatenated + deduplicated)
-- All other fields: override replaces base value
-- Zod `safeParse()` fills defaults for omitted fields
-- `migrateConfigFile()` transforms legacy keys automatically
-
-Fields: agents (14 overridable, 21 fields each), categories (8 built-in + custom), disabled_* arrays (agents, hooks, mcps, skills, commands, tools), 19 feature-specific configs.
-
-## THREE-TIER MCP SYSTEM
-
-| Tier | Source | Mechanism |
-|------|--------|-----------|
-| Built-in | `src/mcp/` | 3 remote HTTP: websearch (Exa/Tavily), context7, grep_app |
-| Claude Code | `.mcp.json` | `${VAR}` env expansion via claude-code-mcp-loader |
-| Skill-embedded | SKILL.md YAML | Managed by SkillMcpManager (stdio + HTTP) |
-
-## CONVENTIONS
-
-- **Runtime**: Bun only — never use npm/yarn
-- **TypeScript**: strict mode, ESNext, bundler moduleResolution, `bun-types` (never `@types/node`)
-- **Test pattern**: Bun test (`bun:test`), co-located `*.test.ts`, given/when/then style (nested describe with `#given`/`#when`/`#then` prefixes)
-- **CI test split**: mock-heavy tests run in isolation (separate `bun test` processes), rest in batch
-- **Factory pattern**: `createXXX()` for all tools, hooks, agents
-- **Hook tiers**: Session (23) → Tool-Guard (12) → Transform (4) → Continuation (7) → Skill (2)
-- **Agent modes**: `primary` (respects UI model) vs `subagent` (own fallback chain) vs `all`
-- **Model resolution**: 4-step: override → category-default → provider-fallback → system-default
-- **Config format**: JSONC with comments, Zod v4 validation, snake_case keys
-- **File naming**: kebab-case for all files/directories
-- **Module structure**: index.ts barrel exports, no catch-all files (utils.ts, helpers.ts banned), 200 LOC soft limit
-- **Imports**: relative within module, barrel imports across modules (`import { log } from "./shared"`)
-- **No path aliases**: no `@/` — relative imports only
-
-## ANTI-PATTERNS
-
-- Never use `as any`, `@ts-ignore`, `@ts-expect-error`
-- Never suppress lint/type errors
-- Never add emojis to code/comments unless user explicitly asks
-- Never commit unless explicitly requested
-- Never run `bun publish` directly — use GitHub Actions
-- Never modify `package.json` version locally
-- Test: given/when/then — never use Arrange-Act-Assert comments
-- Comments: avoid AI-generated comment patterns (enforced by comment-checker hook)
-- Never create catch-all files (`utils.ts`, `helpers.ts`, `service.ts`)
-- Empty catch blocks `catch(e) {}` — always handle errors
-- Never use em dashes (—), en dashes (–), or AI filler phrases in generated content
-- index.ts is entry point ONLY — never dump business logic there
-
-## COMMANDS
-
-```bash
-bun test                    # Bun test suite
-bun run build              # Build plugin (ESM + declarations + schema)
-bun run build:all          # Build + platform binaries
-bun run typecheck           # tsc --noEmit
-bunx oh-my-opencode install # Interactive setup
-bunx oh-my-opencode doctor  # Health diagnostics
-bunx oh-my-opencode run     # Non-interactive session
-```
-
-## CI/CD
-
-| Workflow | Trigger | Purpose |
-|----------|---------|---------|
-| ci.yml | push/PR to master/dev | Tests (split: mock-heavy isolated + batch), typecheck, build, schema auto-commit |
-| publish.yml | manual dispatch | Version bump, npm publish, platform binaries, GitHub release, merge to master |
-| publish-platform.yml | called by publish | 12 platform binaries via bun compile (darwin/linux/windows) |
-| sisyphus-agent.yml | @mention / dispatch | AI agent handles issues/PRs |
-| cla.yml | issue_comment/PR | CLA assistant for contributors |
-| lint-workflows.yml | push to .github/ | actionlint + shellcheck on workflow files |
-
-## NOTES
-
-- Logger writes to `/tmp/oh-my-opencode.log` — check there for debugging
-- Background tasks: 5 concurrent per model/provider (configurable)
-- Plugin load timeout: 10s for Claude Code plugins
-- Model fallback priority: Claude > OpenAI > Gemini > Copilot > OpenCode Zen > Z.ai > Kimi
-- Config migration runs automatically on legacy keys (agent names, hook names, model versions)
-- Build: bun build (ESM) + tsc --emitDeclarationOnly, externals: @ast-grep/napi
-- Test setup: `test-setup.ts` preloaded via bunfig.toml, mock-heavy tests run in isolation in CI
-- 98 barrel export files (index.ts) establish module boundaries
-- Architecture rules enforced via `.sisyphus/rules/modular-code-enforcement.md`
+## 模式切换规则 (Behavioral Modes)
+在交互过程中，通过特定关键词启动指定级别的协同：
+- **ultrawork / ulw**: 激活全代理全链路模式（例如 Hephaestus + Atlas + Momus 交织执行）。
+- **ralph**: 不断自我修复或测试驱动迭代，直到 100% 任务完成（"The boulder never stops"）。
+- **autopilot**: 开启常规自动驾驶执行模式。
+- **/start-work**: 强制启动 Prometheus 进行先期战略规划沟通。

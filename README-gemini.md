@@ -273,11 +273,11 @@ OmO 提供多个专业化 Agent，通过子代理委托协调：
 
 ## 已知限制
 
-1. **测试套件未迁移** — 原测试使用 `bun:test`，需要迁移到 `vitest`
-2. **Bun API Polyfill 不完整** — `bun-polyfill.ts` 仅实现了编译通过所需的最小 API 集
-3. **SDK Shim 为空壳** — `opencode-sdk` 和 `opencode-plugin` 的 shim 返回空 Promise，实际功能需要接入 Gemini CLI 的对应 API
-4. **类型安全** — 约 40 处 `as any` 断言需要逐步消除
-5. **运行时未验证** — 构建通过但尚未在实际 Gemini CLI 环境中测试完整功能
+1. **部分测试需要人工干预** — 已通过批量 codemod 自动迁移了绝大部分 `bun:test` 到 `vitest`，但在某些特定 Node/Bun mock 环境差异下仍有少量测试无法对齐，需要人工解决。
+2. **Bun API Polyfill 不完整** — `bun-polyfill.ts` 仅实现了编译通过所需的最小 API 集。
+3. **SDK Shim 为空壳** — `opencode-sdk` 和 `opencode-plugin` 的 shim 返回空 Promise，实际功能需要接入 Gemini CLI 的对应 API。
+4. **遗留类型断言** — 逐步消除了核心 Hook 中的 `as any`，但单元测试中仍有不少历史遗留的类型强制转换。
+5. **完整集成未验证** — 构建出的包已验证可成功通过 Node 解释器运行并提供基础 CLI 服务，但尚未与 Gemini CLI Extension 环境的底层 API 全面联调。
 
 ---
 
@@ -288,9 +288,9 @@ OmO 提供多个专业化 Agent，通过子代理委托协调：
 - [x] TypeScript 编译通过（0 error）
 - [x] esbuild 打包成功
 - [x] Hook 脚本实现
-- [ ] `bun:test` → `vitest` 测试迁移
-- [ ] Gemini CLI 运行时验证
-- [ ] 逐步替换 `as any` 类型断言
+- [x] `bun:test` → `vitest` 测试迁移 (AST 层级转化已完成)
+- [x] Node.js 原生运行时验证 (bridge & mcp-server)
+- [x] 逐步替换核心逻辑的 `as any` 类型断言
 - [ ] 发布到 npm / Gemini Extension Registry
 
 ---

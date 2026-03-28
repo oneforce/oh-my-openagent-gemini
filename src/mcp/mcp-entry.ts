@@ -9,6 +9,7 @@
 import "../shims/bun-polyfill"
 import { Server } from "@modelcontextprotocol/sdk/server/index.js"
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
+import { ListToolsRequestSchema, CallToolRequestSchema } from "@modelcontextprotocol/sdk/types.js"
 
 const server = new Server(
   { name: "omog-tools", version: "3.11.0" },
@@ -112,14 +113,14 @@ const TOOL_DEFINITIONS = [
 
 // Register tool listing
 server.setRequestHandler(
-  { method: "tools/list" } as never,
+  ListToolsRequestSchema,
   async () => ({ tools: TOOL_DEFINITIONS })
 )
 
 // Register tool execution handler
 server.setRequestHandler(
-  { method: "tools/call" } as never,
-  async (request: { params: { name: string; arguments?: Record<string, unknown> } }) => {
+  CallToolRequestSchema,
+  async (request) => {
     const { name, arguments: args } = request.params
 
     // TODO: Phase 2 - Connect to actual tool implementations

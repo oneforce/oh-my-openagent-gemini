@@ -5,14 +5,14 @@ import { createCompactionTodoPreserverHook } from "./index"
 
 const updateMock = mock(async () => {})
 
-mock.module("opencode/session/todo", () => ({
+vi.mock("opencode/session/todo", () => ({
   Todo: {
     update: updateMock,
   },
 }))
 
 afterAll(() => {
-  mock.module("opencode/session/todo", () => ({
+  vi.mock("opencode/session/todo", () => ({
     Todo: {
       update: async () => {},
     },

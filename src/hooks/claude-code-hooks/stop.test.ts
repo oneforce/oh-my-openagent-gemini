@@ -5,13 +5,13 @@ const mockExecuteHookCommand = mock(() =>
   Promise.resolve({ exitCode: 0, stdout: "", stderr: "" })
 )
 
-mock.module("../../shared/command-executor", () => ({
+vi.mock("../../shared/command-executor", () => ({
   executeHookCommand: mockExecuteHookCommand,
   executeCommand: mock(),
   resolveCommandsInText: mock(),
 }))
 
-mock.module("../../shared/logger", () => ({
+vi.mock("../../shared/logger", () => ({
   log: () => {},
   getLogFilePath: () => "/tmp/test.log",
 }))

@@ -91,7 +91,7 @@ describe("resizeImage", () => {
 
   it("returns null when sharp import fails", async () => {
     //#given
-    mock.module("sharp", () => {
+    vi.mock("sharp", () => {
       throw new Error("sharp unavailable")
     })
     const { resizeImage } = await importFreshImageResizerModule()
@@ -114,7 +114,7 @@ describe("resizeImage", () => {
       },
     }))
 
-    mock.module("sharp", () => ({
+    vi.mock("sharp", () => ({
       default: mockSharpFactory,
     }))
     const { resizeImage } = await importFreshImageResizerModule()

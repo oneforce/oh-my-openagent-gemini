@@ -36,7 +36,7 @@ function createExecutorContext(
 }
 
 describe("resolveSubagentExecution", () => {
-  let logSpy: ReturnType<typeof spyOn> | undefined
+  let logSpy: ReturnType<typeof vi.spyOn> | undefined
 
   beforeEach(() => {
     mock.restore()

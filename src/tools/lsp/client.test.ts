@@ -3,7 +3,7 @@ import { join } from "node:path"
 import { tmpdir } from "node:os"
 
 
-mock.module("vscode-jsonrpc/node", () => ({
+vi.mock("vscode-jsonrpc/node", () => ({
   createMessageConnection: () => {
     throw new Error("not used in unit test")
   },

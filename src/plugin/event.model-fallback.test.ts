@@ -1,7 +1,7 @@
 declare const require: (name: string) => any
 const { afterEach, describe, expect, mock, test } = require("bun:test")
 
-mock.module("../shared/connected-providers-cache", () => ({
+vi.mock("../shared/connected-providers-cache", () => ({
   readConnectedProvidersCache: () => null,
   readProviderModelsCache: () => null,
 }))

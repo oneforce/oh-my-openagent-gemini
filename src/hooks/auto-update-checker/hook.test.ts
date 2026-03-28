@@ -9,38 +9,38 @@ const mockRunBackgroundUpdateCheck = mock(async () => {})
 const mockGetCachedVersion = mock(() => "3.6.0")
 const mockGetLocalDevVersion = mock<(directory: string) => string | null>(() => null)
 
-mock.module("./hook/config-errors-toast", () => ({
+vi.mock("./hook/config-errors-toast", () => ({
   showConfigErrorsIfAny: mockShowConfigErrorsIfAny,
 }))
 
-mock.module("./hook/model-cache-warning", () => ({
+vi.mock("./hook/model-cache-warning", () => ({
   showModelCacheWarningIfNeeded: mockShowModelCacheWarningIfNeeded,
 }))
 
-mock.module("./hook/connected-providers-status", () => ({
+vi.mock("./hook/connected-providers-status", () => ({
   updateAndShowConnectedProvidersCacheStatus:
     mockUpdateAndShowConnectedProvidersCacheStatus,
 }))
 
-mock.module("./hook/model-capabilities-status", () => ({
+vi.mock("./hook/model-capabilities-status", () => ({
   refreshModelCapabilitiesOnStartup: mockRefreshModelCapabilitiesOnStartup,
 }))
 
-mock.module("./hook/startup-toasts", () => ({
+vi.mock("./hook/startup-toasts", () => ({
   showLocalDevToast: mockShowLocalDevToast,
   showVersionToast: mockShowVersionToast,
 }))
 
-mock.module("./hook/background-update-check", () => ({
+vi.mock("./hook/background-update-check", () => ({
   runBackgroundUpdateCheck: mockRunBackgroundUpdateCheck,
 }))
 
-mock.module("./checker", () => ({
+vi.mock("./checker", () => ({
   getCachedVersion: mockGetCachedVersion,
   getLocalDevVersion: mockGetLocalDevVersion,
 }))
 
-mock.module("../../shared/logger", () => ({
+vi.mock("../../shared/logger", () => ({
   log: () => {},
 }))
 

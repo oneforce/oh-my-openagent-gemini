@@ -17,15 +17,15 @@ const mockAutoMigrate = mock((): MigrationResult => ({
 const mockShowToast = mock((_arg: any) => Promise.resolve())
 const mockLog = mock(() => {})
 
-mock.module("../../shared/legacy-plugin-warning", () => ({
+vi.mock("../../shared/legacy-plugin-warning", () => ({
   checkForLegacyPluginEntry: mockCheckForLegacyPluginEntry,
 }))
 
-mock.module("../../shared/logger", () => ({
+vi.mock("../../shared/logger", () => ({
   log: mockLog,
 }))
 
-mock.module("./auto-migrate", () => ({
+vi.mock("./auto-migrate", () => ({
   autoMigrateLegacyPluginEntry: mockAutoMigrate,
 }))
 

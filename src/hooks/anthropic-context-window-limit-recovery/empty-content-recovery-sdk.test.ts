@@ -3,10 +3,10 @@ import { fixEmptyMessagesWithSDK } from "./empty-content-recovery-sdk"
 const mockReplaceEmptyTextParts = mock(() => Promise.resolve(false))
 const mockInjectTextPart = mock(() => Promise.resolve(false))
 
-mock.module("../session-recovery/storage/empty-text", () => ({
+vi.mock("../session-recovery/storage/empty-text", () => ({
   replaceEmptyTextPartsAsync: mockReplaceEmptyTextParts,
 }))
-mock.module("../session-recovery/storage/text-part-injector", () => ({
+vi.mock("../session-recovery/storage/text-part-injector", () => ({
   injectTextPartAsync: mockInjectTextPart,
 }))
 

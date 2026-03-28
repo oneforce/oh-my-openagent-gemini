@@ -29,7 +29,7 @@ Skill body.
     mkdirSync(skillDir, { recursive: true })
     writeFileSync(join(skillDir, "SKILL.md"), skillContent)
 
-    mock.module("os", () => ({
+    vi.mock("os", () => ({
       homedir: () => TEMP_HOME,
       tmpdir,
     }))

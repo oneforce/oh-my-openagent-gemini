@@ -12,8 +12,8 @@ const mockConsoleError = mock(() => {})
 describe("install CLI - binary check behavior", () => {
   let tempDir: string
   let originalEnv: string | undefined
-  let isOpenCodeInstalledSpy: ReturnType<typeof spyOn>
-  let getOpenCodeVersionSpy: ReturnType<typeof spyOn>
+  let isOpenCodeInstalledSpy: ReturnType<typeof vi.spyOn>
+  let getOpenCodeVersionSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     // given temporary config directory

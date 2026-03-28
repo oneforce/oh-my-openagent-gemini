@@ -19,19 +19,19 @@ const mockCreateEventHandler = mock(() => async () => {})
 const mockCreateMessageUpdateHandler = mock(() => async () => {})
 const mockCreateChatMessageHandler = mock(() => async () => {})
 
-mock.module("./auto-retry", () => ({
+vi.mock("./auto-retry", () => ({
   createAutoRetryHelpers: mockCreateAutoRetryHelpers,
 }))
 
-mock.module("./event-handler", () => ({
+vi.mock("./event-handler", () => ({
   createEventHandler: mockCreateEventHandler,
 }))
 
-mock.module("./message-update-handler", () => ({
+vi.mock("./message-update-handler", () => ({
   createMessageUpdateHandler: mockCreateMessageUpdateHandler,
 }))
 
-mock.module("./chat-message-handler", () => ({
+vi.mock("./chat-message-handler", () => ({
   createChatMessageHandler: mockCreateChatMessageHandler,
 }))
 

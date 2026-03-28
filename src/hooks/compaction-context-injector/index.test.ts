@@ -1,5 +1,5 @@
 
-mock.module("../../shared/system-directive", () => ({
+vi.mock("../../shared/system-directive", () => ({
   createSystemDirective: (type: string) => `[DIRECTIVE:${type}]`,
   SystemDirectiveTypes: {
     TODO_CONTINUATION: "TODO CONTINUATION",

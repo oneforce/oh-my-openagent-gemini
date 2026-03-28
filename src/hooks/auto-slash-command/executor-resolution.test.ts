@@ -1,11 +1,11 @@
 import type { LoadedSkill } from "../../features/opencode-skill-loader"
 
-mock.module("../../shared", () => ({
+vi.mock("../../shared", () => ({
   resolveCommandsInText: async (content: string) => content,
   resolveFileReferencesInText: async (content: string) => content,
 }))
 
-mock.module("../../tools/slashcommand", () => ({
+vi.mock("../../tools/slashcommand", () => ({
   discoverCommandsSync: () => [
     {
       name: "shadowed",
@@ -22,7 +22,7 @@ mock.module("../../tools/slashcommand", () => ({
   ],
 }))
 
-mock.module("../../features/opencode-skill-loader", () => ({
+vi.mock("../../features/opencode-skill-loader", () => ({
   discoverAllSkills: async (): Promise<LoadedSkill[]> => [],
 }))
 

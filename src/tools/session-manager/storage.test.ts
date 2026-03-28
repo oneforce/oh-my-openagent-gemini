@@ -10,7 +10,7 @@ const TEST_SESSION_STORAGE = join(TEST_DIR, "session")
 const TEST_TODO_DIR = join(TEST_DIR, "todos")
 const TEST_TRANSCRIPT_DIR = join(TEST_DIR, "transcripts")
 
-mock.module("./constants", () => ({
+vi.mock("./constants", () => ({
   OPENCODE_STORAGE: TEST_DIR,
   MESSAGE_STORAGE: TEST_MESSAGE_STORAGE,
   PART_STORAGE: TEST_PART_STORAGE,
@@ -25,19 +25,19 @@ mock.module("./constants", () => ({
   TOOL_NAME_PREFIX: "session_",
 }))
 
-mock.module("../../shared/opencode-storage-detection", () => ({
+vi.mock("../../shared/opencode-storage-detection", () => ({
   isSqliteBackend: () => false,
   resetSqliteBackendCache: () => {},
 }))
 
-mock.module("../../shared/opencode-storage-paths", () => ({
+vi.mock("../../shared/opencode-storage-paths", () => ({
   OPENCODE_STORAGE: TEST_DIR,
   MESSAGE_STORAGE: TEST_MESSAGE_STORAGE,
   PART_STORAGE: TEST_PART_STORAGE,
   SESSION_STORAGE: TEST_SESSION_STORAGE,
 }))
 
-mock.module("../../shared/opencode-message-dir", () => ({
+vi.mock("../../shared/opencode-message-dir", () => ({
   getMessageDir: (sessionID: string) => {
     if (!sessionID.startsWith("ses_")) return null
     if (/[/\\]|\.\./.test(sessionID)) return null
@@ -392,7 +392,7 @@ describe("session-manager storage - SDK path (beta mode)", () => {
     mockClient.session.list.mockImplementation(() => Promise.resolve({ data: mockSessions }))
 
     // Mock isSqliteBackend to return true
-    mock.module("../../shared/opencode-storage-detection", () => ({
+    vi.mock("../../shared/opencode-storage-detection", () => ({
       isSqliteBackend: () => true,
       resetSqliteBackendCache: () => {},
     }))
@@ -418,7 +418,7 @@ describe("session-manager storage - SDK path (beta mode)", () => {
     ]
     mockClient.session.list.mockImplementation(() => Promise.resolve({ data: mockSessions }))
 
-    mock.module("../../shared/opencode-storage-detection", () => ({
+    vi.mock("../../shared/opencode-storage-detection", () => ({
       isSqliteBackend: () => true,
       resetSqliteBackendCache: () => {},
     }))
@@ -448,7 +448,7 @@ describe("session-manager storage - SDK path (beta mode)", () => {
     ]
     mockClient.session.messages.mockImplementation(() => Promise.resolve({ data: mockMessages }))
 
-    mock.module("../../shared/opencode-storage-detection", () => ({
+    vi.mock("../../shared/opencode-storage-detection", () => ({
       isSqliteBackend: () => true,
       resetSqliteBackendCache: () => {},
     }))
@@ -476,7 +476,7 @@ describe("session-manager storage - SDK path (beta mode)", () => {
     ]
     mockClient.session.todo.mockImplementation(() => Promise.resolve({ data: mockTodos }))
 
-    mock.module("../../shared/opencode-storage-detection", () => ({
+    vi.mock("../../shared/opencode-storage-detection", () => ({
       isSqliteBackend: () => true,
       resetSqliteBackendCache: () => {},
     }))
@@ -500,7 +500,7 @@ describe("session-manager storage - SDK path (beta mode)", () => {
     // given
     mockClient.session.messages.mockImplementation(() => Promise.reject(new Error("API error")))
 
-    mock.module("../../shared/opencode-storage-detection", () => ({
+    vi.mock("../../shared/opencode-storage-detection", () => ({
       isSqliteBackend: () => true,
       resetSqliteBackendCache: () => {},
     }))
@@ -517,7 +517,7 @@ describe("session-manager storage - SDK path (beta mode)", () => {
 
   test("SDK path returns empty array when client is not set", async () => {
     //#given beta mode enabled but no client set
-    mock.module("../../shared/opencode-storage-detection", () => ({
+    vi.mock("../../shared/opencode-storage-detection", () => ({
       isSqliteBackend: () => true,
       resetSqliteBackendCache: () => {},
     }))

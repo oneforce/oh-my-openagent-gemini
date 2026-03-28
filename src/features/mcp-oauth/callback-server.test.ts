@@ -27,7 +27,7 @@ type MockServerState = {
 
 describe("startCallbackServer", () => {
   let server: CallbackServer | null = null
-  let serveSpy: ReturnType<typeof spyOn> | null = null
+  let serveSpy: ReturnType<typeof vi.spyOn> | null = null
   let activeServer: MockServerState | null = null
 
   async function request(url: string): Promise<Response> {

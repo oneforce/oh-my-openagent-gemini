@@ -3,7 +3,7 @@ import * as dynamicTruncator from "../shared/dynamic-truncator"
 
 describe("createToolOutputTruncatorHook", () => {
   let hook: ReturnType<typeof createToolOutputTruncatorHook>
-  let truncateSpy: ReturnType<typeof spyOn>
+  let truncateSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     truncateSpy = spyOn(dynamicTruncator, "createDynamicTruncator").mockReturnValue({

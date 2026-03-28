@@ -13,7 +13,7 @@ import {
 
 describe("createChatParamsHandler", () => {
   let tempCacheRoot = ""
-  let getCacheDirSpy: ReturnType<typeof spyOn>
+  let getCacheDirSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     tempCacheRoot = mkdtempSync(join(tmpdir(), "chat-params-cache-"))

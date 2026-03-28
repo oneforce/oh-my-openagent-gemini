@@ -5,15 +5,15 @@ import type { MessageData } from "./types"
 let sqliteBackend = false
 let storedParts: Array<{ type: string; id?: string; callID?: string; [key: string]: unknown }> = []
 
-mock.module("../../shared/opencode-storage-detection", () => ({
+vi.mock("../../shared/opencode-storage-detection", () => ({
   isSqliteBackend: () => sqliteBackend,
 }))
 
-mock.module("../../shared", () => ({
+vi.mock("../../shared", () => ({
   normalizeSDKResponse: <TData>(response: { data?: TData }, fallback: TData): TData => response.data ?? fallback,
 }))
 
-mock.module("./storage", () => ({
+vi.mock("./storage", () => ({
   readParts: () => storedParts,
 }))
 

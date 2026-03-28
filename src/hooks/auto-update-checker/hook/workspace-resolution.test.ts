@@ -44,24 +44,24 @@ const mockRunBunInstallWithDetails = mock(
   }
 )
 
-mock.module("../checker", () => ({
+vi.mock("../checker", () => ({
   findPluginEntry: mockFindPluginEntry,
   getCachedVersion: mockGetCachedVersion,
   getLatestVersion: mockGetLatestVersion,
   revertPinnedVersion: mock(() => false),
   syncCachePackageJsonToIntent: mockSyncCachePackageJsonToIntent,
 }))
-mock.module("../version-channel", () => ({ extractChannel: mockExtractChannel }))
-mock.module("../cache", () => ({ invalidatePackage: mockInvalidatePackage }))
-mock.module("../../../cli/config-manager", () => ({
+vi.mock("../version-channel", () => ({ extractChannel: mockExtractChannel }))
+vi.mock("../cache", () => ({ invalidatePackage: mockInvalidatePackage }))
+vi.mock("../../../cli/config-manager", () => ({
   runBunInstallWithDetails: mockRunBunInstallWithDetails,
 }))
-mock.module("./update-toasts", () => ({
+vi.mock("./update-toasts", () => ({
   showUpdateAvailableToast: mockShowUpdateAvailableToast,
   showAutoUpdatedToast: mockShowAutoUpdatedToast,
 }))
-mock.module("../../../shared/logger", () => ({ log: () => {} }))
-mock.module("../../../shared", () => ({
+vi.mock("../../../shared/logger", () => ({ log: () => {} }))
+vi.mock("../../../shared", () => ({
   getOpenCodeCacheDir: () => TEST_CACHE_DIR,
   getOpenCodeConfigPaths: () => ({
     configDir: TEST_CONFIG_DIR,
@@ -75,21 +75,21 @@ mock.module("../../../shared", () => ({
 
 // Mock constants BEFORE importing the module
 const ORIGINAL_PACKAGE_NAME = "oh-my-opencode"
-mock.module("../constants", () => ({
+vi.mock("../constants", () => ({
   PACKAGE_NAME: ORIGINAL_PACKAGE_NAME,
   CACHE_DIR: TEST_CACHE_DIR,
   USER_CONFIG_DIR: TEST_CONFIG_DIR,
 }))
 
 // Need to mock getOpenCodeCacheDir and getOpenCodeConfigPaths before importing the module
-mock.module("../../../shared/data-path", () => ({
+vi.mock("../../../shared/data-path", () => ({
   getDataDir: () => join(TEST_DIR, "data"),
   getOpenCodeStorageDir: () => join(TEST_DIR, "data", "opencode", "storage"),
   getCacheDir: () => TEST_DIR,
   getOmoOpenCodeCacheDir: () => join(TEST_DIR, "oh-my-opencode"),
   getOpenCodeCacheDir: () => TEST_CACHE_DIR,
 }))
-mock.module("../../../shared/opencode-config-dir", () => ({
+vi.mock("../../../shared/opencode-config-dir", () => ({
   getOpenCodeConfigDir: () => TEST_CONFIG_DIR,
   getOpenCodeConfigPaths: () => ({
     configDir: TEST_CONFIG_DIR,

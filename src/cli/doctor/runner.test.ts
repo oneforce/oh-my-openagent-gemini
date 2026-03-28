@@ -193,12 +193,12 @@ describe("runner", () => {
       const formatDoctorOutputMock = mock((result: DoctorResult) => result.summary.total.toString())
       const formatJsonOutputMock = mock((result: DoctorResult) => JSON.stringify(result))
 
-      mock.module("./checks", () => ({
+      vi.mock("./checks", () => ({
         getAllCheckDefinitions: () => checks,
         gatherSystemInfo: async () => expectedResult.systemInfo,
         gatherToolsSummary: async () => expectedResult.tools,
       }))
-      mock.module("./formatter", () => ({
+      vi.mock("./formatter", () => ({
         formatDoctorOutput: formatDoctorOutputMock,
         formatJsonOutput: formatJsonOutputMock,
       }))

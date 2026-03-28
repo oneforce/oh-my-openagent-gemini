@@ -2,7 +2,7 @@ import { truncateUntilTargetTokens } from "./storage"
 import * as storage from "./storage"
 
 // Mock the entire module
-mock.module("./storage", () => {
+vi.mock("./storage", () => {
   return {
     ...storage,
     findToolResultsBySize: mock(() => []),
@@ -11,7 +11,7 @@ mock.module("./storage", () => {
 })
 
 afterAll(() => {
-  mock.module("./storage", () => storage)
+  vi.mock("./storage", () => storage)
 })
 
 describe("truncateUntilTargetTokens", () => {

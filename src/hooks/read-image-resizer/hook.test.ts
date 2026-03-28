@@ -12,16 +12,16 @@ const mockGetSessionModel = mock((_sessionID: string) => ({
   modelID: "claude-sonnet-4-6",
 } as { providerID: string; modelID: string } | undefined))
 
-mock.module("./image-dimensions", () => ({
+vi.mock("./image-dimensions", () => ({
   parseImageDimensions: mockParseImageDimensions,
 }))
 
-mock.module("./image-resizer", () => ({
+vi.mock("./image-resizer", () => ({
   calculateTargetDimensions: mockCalculateTargetDimensions,
   resizeImage: mockResizeImage,
 }))
 
-mock.module("../../shared/session-model-state", () => ({
+vi.mock("../../shared/session-model-state", () => ({
   getSessionModel: mockGetSessionModel,
 }))
 

@@ -5,7 +5,7 @@ import { SessionCategoryRegistry } from "../../shared/session-category-registry"
 
 describe("runtime-fallback", () => {
   let logCalls: Array<{ msg: string; data?: unknown }>
-  let logSpy: ReturnType<typeof spyOn>
+  let logSpy: ReturnType<typeof vi.spyOn>
   let toastCalls: Array<{ title: string; message: string; variant: string }>
 
   beforeEach(() => {

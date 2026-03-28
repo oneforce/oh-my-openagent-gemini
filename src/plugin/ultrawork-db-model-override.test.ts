@@ -28,8 +28,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 describe("scheduleDeferredModelOverride", () => {
   let tempDir: string
   let dbPath: string
-  let logSpy: ReturnType<typeof spyOn>
-  let getDataDirSpy: ReturnType<typeof spyOn>
+  let logSpy: ReturnType<typeof vi.spyOn>
+  let getDataDirSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     tempDir = mkdtempSync(join(tmpdir(), "ultrawork-db-test-"))

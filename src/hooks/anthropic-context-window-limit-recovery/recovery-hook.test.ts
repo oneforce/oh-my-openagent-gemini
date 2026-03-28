@@ -13,23 +13,23 @@ const parseAnthropicTokenLimitErrorMock = mock(() => ({
   modelID: "claude-sonnet-4-6",
 }))
 
-mock.module("./executor", () => ({
+vi.mock("./executor", () => ({
   executeCompact: executeCompactMock,
   getLastAssistant: getLastAssistantMock,
 }))
 
-mock.module("./parser", () => ({
+vi.mock("./parser", () => ({
   parseAnthropicTokenLimitError: parseAnthropicTokenLimitErrorMock,
 }))
 
-mock.module("../../shared/logger", () => ({
+vi.mock("../../shared/logger", () => ({
   log: () => {},
 }))
 
 afterAll(() => {
-  mock.module("./executor", () => originalExecutor)
-  mock.module("./parser", () => originalParser)
-  mock.module("../../shared/logger", () => originalLogger)
+  vi.mock("./executor", () => originalExecutor)
+  vi.mock("./parser", () => originalParser)
+  vi.mock("../../shared/logger", () => originalLogger)
 })
 
 function createMockContext(): PluginInput {

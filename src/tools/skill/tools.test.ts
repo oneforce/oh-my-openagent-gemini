@@ -8,7 +8,7 @@ import type { Tool as McpTool } from "@modelcontextprotocol/sdk/types.js"
 
 const originalReadFileSync = fs.readFileSync.bind(fs)
 
-mock.module("node:fs", () => ({
+vi.mock("node:fs", () => ({
   ...fs,
   readFileSync: (path: string, encoding?: string) => {
     if (typeof path === "string" && path.includes("/skills/")) {

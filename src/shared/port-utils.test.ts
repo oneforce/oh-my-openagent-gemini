@@ -135,7 +135,7 @@ describe("port-utils", () => {
     })
   } else {
     const blockedSockets = new Set<string>()
-    let serveSpy: ReturnType<typeof spyOn>
+    let serveSpy: ReturnType<typeof vi.spyOn>
 
     function getSocketKey(port: number, hostname: string): string {
       return `${hostname}:${port}`

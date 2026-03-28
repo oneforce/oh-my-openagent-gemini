@@ -30,17 +30,17 @@ const mockGetLoadedPluginVersion = mock(() => ({
 const mockGetLatestPluginVersion = mock(async (_currentVersion: string | null) => null as string | null)
 const mockGetSuggestedInstallTag = mock(() => "latest")
 
-mock.module("./system-binary", () => ({
+vi.mock("./system-binary", () => ({
   findOpenCodeBinary: mockFindOpenCodeBinary,
   getOpenCodeVersion: mockGetOpenCodeVersion,
   compareVersions: mockCompareVersions,
 }))
 
-mock.module("./system-plugin", () => ({
+vi.mock("./system-plugin", () => ({
   getPluginInfo: mockGetPluginInfo,
 }))
 
-mock.module("./system-loaded-version", () => ({
+vi.mock("./system-loaded-version", () => ({
   getLoadedPluginVersion: mockGetLoadedPluginVersion,
   getLatestPluginVersion: mockGetLatestPluginVersion,
   getSuggestedInstallTag: mockGetSuggestedInstallTag,

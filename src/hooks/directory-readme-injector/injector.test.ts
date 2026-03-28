@@ -7,7 +7,7 @@ import type { PluginInput } from "@opencode-ai/plugin"
 
 const storageMaps = new Map<string, Set<string>>()
 
-mock.module("./storage", () => ({
+vi.mock("./storage", () => ({
   loadInjectedPaths: (sessionID: string) => storageMaps.get(sessionID) ?? new Set<string>(),
   saveInjectedPaths: (sessionID: string, paths: Set<string>) => {
     storageMaps.set(sessionID, paths)

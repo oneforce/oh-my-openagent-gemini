@@ -6,8 +6,8 @@ import * as mcpLoader from "../features/claude-code-mcp-loader"
 import * as mcpModule from "../mcp"
 import * as shared from "../shared"
 
-let loadMcpConfigsSpy: ReturnType<typeof spyOn>
-let createBuiltinMcpsSpy: ReturnType<typeof spyOn>
+let loadMcpConfigsSpy: ReturnType<typeof vi.spyOn>
+let createBuiltinMcpsSpy: ReturnType<typeof vi.spyOn>
 
 beforeEach(() => {
   loadMcpConfigsSpy = spyOn(mcpLoader, "loadMcpConfigs" as any).mockResolvedValue({

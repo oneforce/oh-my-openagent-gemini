@@ -6,8 +6,8 @@ import * as sessionState from "../../features/claude-code-session-state"
 
 describe("keyword-detector message transform", () => {
   let logCalls: Array<{ msg: string; data?: unknown }>
-  let logSpy: ReturnType<typeof spyOn>
-  let getMainSessionSpy: ReturnType<typeof spyOn>
+  let logSpy: ReturnType<typeof vi.spyOn>
+  let getMainSessionSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     _resetForTesting()
@@ -98,7 +98,7 @@ describe("keyword-detector message transform", () => {
 
 describe("keyword-detector session filtering", () => {
   let logCalls: Array<{ msg: string; data?: unknown }>
-  let logSpy: ReturnType<typeof spyOn>
+  let logSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     _resetForTesting()
@@ -243,7 +243,7 @@ describe("keyword-detector session filtering", () => {
 
 describe("keyword-detector word boundary", () => {
   let logCalls: Array<{ msg: string; data?: unknown }>
-  let logSpy: ReturnType<typeof spyOn>
+  let logSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     _resetForTesting()
@@ -340,7 +340,7 @@ describe("keyword-detector word boundary", () => {
 
 describe("keyword-detector system-reminder filtering", () => {
   let logCalls: Array<{ msg: string; data?: unknown }>
-  let logSpy: ReturnType<typeof spyOn>
+  let logSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     _resetForTesting()
@@ -531,7 +531,7 @@ Please explore the codebase and discover patterns.
 
 describe("keyword-detector agent-specific ultrawork messages", () => {
   let logCalls: Array<{ msg: string; data?: unknown }>
-  let logSpy: ReturnType<typeof spyOn>
+  let logSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     _resetForTesting()
@@ -748,7 +748,7 @@ describe("keyword-detector agent-specific ultrawork messages", () => {
 
 describe("keyword-detector non-OMO agent skipping", () => {
   let logCalls: Array<{ msg: string; data?: unknown }>
-  let logSpy: ReturnType<typeof spyOn>
+  let logSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     _resetForTesting()

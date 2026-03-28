@@ -50,8 +50,8 @@ async function withMockPlatform<TValue>(
 }
 
 describe("image-converter command execution safety", () => {
-  let execFileSyncSpy: ReturnType<typeof spyOn>
-  let execSyncSpy: ReturnType<typeof spyOn>
+  let execFileSyncSpy: ReturnType<typeof vi.spyOn>
+  let execSyncSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     execSyncSpy = spyOn(childProcess, "execSync").mockImplementation(() => {

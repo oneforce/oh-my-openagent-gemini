@@ -4,9 +4,9 @@ import * as childProcess from "node:child_process"
 import * as fs from "node:fs"
 
 describe("collectGitDiffStats", () => {
-  let execFileSyncSpy: ReturnType<typeof spyOn>
-  let execSyncSpy: ReturnType<typeof spyOn>
-  let readFileSyncSpy: ReturnType<typeof spyOn>
+  let execFileSyncSpy: ReturnType<typeof vi.spyOn>
+  let execSyncSpy: ReturnType<typeof vi.spyOn>
+  let readFileSyncSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     execSyncSpy = spyOn(childProcess, "execSync").mockImplementation(() => {

@@ -9,13 +9,13 @@ import * as providerConfigHandler from "./provider-config-handler"
 import * as shared from "../shared"
 import * as toolConfigHandler from "./tool-config-handler"
 
-let logSpy: ReturnType<typeof spyOn>
-let loadPluginComponentsSpy: ReturnType<typeof spyOn>
-let applyAgentConfigSpy: ReturnType<typeof spyOn>
-let applyToolConfigSpy: ReturnType<typeof spyOn>
-let applyMcpConfigSpy: ReturnType<typeof spyOn>
-let applyCommandConfigSpy: ReturnType<typeof spyOn>
-let applyProviderConfigSpy: ReturnType<typeof spyOn>
+let logSpy: ReturnType<typeof vi.spyOn>
+let loadPluginComponentsSpy: ReturnType<typeof vi.spyOn>
+let applyAgentConfigSpy: ReturnType<typeof vi.spyOn>
+let applyToolConfigSpy: ReturnType<typeof vi.spyOn>
+let applyMcpConfigSpy: ReturnType<typeof vi.spyOn>
+let applyCommandConfigSpy: ReturnType<typeof vi.spyOn>
+let applyProviderConfigSpy: ReturnType<typeof vi.spyOn>
 
 beforeEach(() => {
   logSpy = spyOn(shared, "log").mockImplementation(() => {})

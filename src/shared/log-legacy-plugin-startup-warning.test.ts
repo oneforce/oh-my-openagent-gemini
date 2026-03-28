@@ -15,17 +15,17 @@ function createLegacyPluginCheckResult(
 const mockCheckForLegacyPluginEntry = mock(() => createLegacyPluginCheckResult())
 const mockLog = mock(() => {})
 const mockMigrateLegacyPluginEntry = mock(() => false)
-let consoleWarnSpy: ReturnType<typeof spyOn>
+let consoleWarnSpy: ReturnType<typeof vi.spyOn>
 
-mock.module("./legacy-plugin-warning", () => ({
+vi.mock("./legacy-plugin-warning", () => ({
   checkForLegacyPluginEntry: mockCheckForLegacyPluginEntry,
 }))
 
-mock.module("./logger", () => ({
+vi.mock("./logger", () => ({
   log: mockLog,
 }))
 
-mock.module("./migrate-legacy-plugin-entry", () => ({
+vi.mock("./migrate-legacy-plugin-entry", () => ({
   migrateLegacyPluginEntry: mockMigrateLegacyPluginEntry,
 }))
 

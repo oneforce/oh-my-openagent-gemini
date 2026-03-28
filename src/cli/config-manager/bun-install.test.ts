@@ -32,10 +32,10 @@ function createProc(options: CreateProcOptions = {}): ReturnType<typeof spawnHel
 }
 
 describe("runBunInstallWithDetails", () => {
-  let getOpenCodeCacheDirSpy: ReturnType<typeof spyOn>
-  let logSpy: ReturnType<typeof spyOn>
-  let spawnWithWindowsHideSpy: ReturnType<typeof spyOn>
-  let existsSyncSpy: ReturnType<typeof spyOn>
+  let getOpenCodeCacheDirSpy: ReturnType<typeof vi.spyOn>
+  let logSpy: ReturnType<typeof vi.spyOn>
+  let spawnWithWindowsHideSpy: ReturnType<typeof vi.spyOn>
+  let existsSyncSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     getOpenCodeCacheDirSpy = spyOn(dataPath, "getOpenCodeCacheDir").mockReturnValue("/tmp/opencode-cache")

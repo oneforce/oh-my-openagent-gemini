@@ -5,13 +5,13 @@ const TEST_CACHE_DIR = join(import.meta.dir, "__test-cache__")
 const TEST_OPENCODE_CACHE_DIR = join(TEST_CACHE_DIR, "opencode")
 const TEST_USER_CONFIG_DIR = "/tmp/opencode-config"
 
-mock.module("./constants", () => ({
+vi.mock("./constants", () => ({
   CACHE_DIR: TEST_OPENCODE_CACHE_DIR,
   USER_CONFIG_DIR: TEST_USER_CONFIG_DIR,
   PACKAGE_NAME: "oh-my-opencode",
 }))
 
-mock.module("../../shared/logger", () => ({
+vi.mock("../../shared/logger", () => ({
   log: () => {},
 }))
 

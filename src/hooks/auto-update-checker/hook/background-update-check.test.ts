@@ -34,21 +34,21 @@ const mockShowAutoUpdatedToast = mock(
 
 const mockSyncCachePackageJsonToIntent = mock(() => false)
 
-mock.module("../checker", () => ({
+vi.mock("../checker", () => ({
   findPluginEntry: mockFindPluginEntry,
   getCachedVersion: mockGetCachedVersion,
   getLatestVersion: mockGetLatestVersion,
   revertPinnedVersion: mock(() => false),
   syncCachePackageJsonToIntent: mockSyncCachePackageJsonToIntent,
 }))
-mock.module("../version-channel", () => ({ extractChannel: mockExtractChannel }))
-mock.module("../cache", () => ({ invalidatePackage: mockInvalidatePackage }))
-mock.module("../../../cli/config-manager", () => ({ runBunInstallWithDetails: mockRunBunInstallWithDetails }))
-mock.module("./update-toasts", () => ({
+vi.mock("../version-channel", () => ({ extractChannel: mockExtractChannel }))
+vi.mock("../cache", () => ({ invalidatePackage: mockInvalidatePackage }))
+vi.mock("../../../cli/config-manager", () => ({ runBunInstallWithDetails: mockRunBunInstallWithDetails }))
+vi.mock("./update-toasts", () => ({
   showUpdateAvailableToast: mockShowUpdateAvailableToast,
   showAutoUpdatedToast: mockShowAutoUpdatedToast,
 }))
-mock.module("../../../shared/logger", () => ({ log: () => {} }))
+vi.mock("../../../shared/logger", () => ({ log: () => {} }))
 
 const modulePath = "./background-update-check?test"
 const { runBackgroundUpdateCheck } = await import(modulePath)

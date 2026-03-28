@@ -6,14 +6,14 @@ import { randomUUID } from "node:crypto"
 const TEST_STORAGE = join(tmpdir(), `omog-msgdir-test-${randomUUID()}`)
 const TEST_MESSAGE_STORAGE = join(TEST_STORAGE, "message")
 
-mock.module("./opencode-storage-paths", () => ({
+vi.mock("./opencode-storage-paths", () => ({
   OPENCODE_STORAGE: TEST_STORAGE,
   MESSAGE_STORAGE: TEST_MESSAGE_STORAGE,
   PART_STORAGE: join(TEST_STORAGE, "part"),
   SESSION_STORAGE: join(TEST_STORAGE, "session"),
 }))
 
-mock.module("./opencode-storage-detection", () => ({
+vi.mock("./opencode-storage-detection", () => ({
   isSqliteBackend: () => false,
   resetSqliteBackendCache: () => {},
 }))

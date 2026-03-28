@@ -102,7 +102,7 @@ describe("resolveModel", () => {
 })
 
 describe("resolveModelWithFallback", () => {
-  let logSpy: ReturnType<typeof spyOn>
+  let logSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     logSpy = spyOn(logger, "log")

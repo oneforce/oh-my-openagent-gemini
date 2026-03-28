@@ -8,19 +8,19 @@ const appendTranscriptEntry = mock((sessionId: string, entry: unknown) => {
   transcriptCalls.push([sessionId, entry])
 })
 
-mock.module("../config", () => ({
+vi.mock("../config", () => ({
   loadClaudeHooksConfig: async () => ({}),
 }))
 
-mock.module("../config-loader", () => ({
+vi.mock("../config-loader", () => ({
   loadPluginExtendedConfig: async () => ({}),
 }))
 
-mock.module("../post-tool-use", () => ({
+vi.mock("../post-tool-use", () => ({
   executePostToolUseHooks: async () => ({ warnings: [] }),
 }))
 
-mock.module("../transcript", () => ({
+vi.mock("../transcript", () => ({
   appendTranscriptEntry,
   getTranscriptPath: () => "/tmp/transcript.jsonl",
 }))

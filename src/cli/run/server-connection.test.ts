@@ -18,25 +18,25 @@ const mockGetAvailableServerPort = mock(() => Promise.resolve({ port: 4096, wasA
 const mockConsoleLog = mock(() => {})
 const mockWithWorkingOpencodePath = mock((startServer: () => Promise<unknown>) => startServer())
 
-mock.module("@opencode-ai/sdk", () => ({
+vi.mock("@opencode-ai/sdk", () => ({
   createOpencode: mockCreateOpencode,
   createOpencodeClient: mockCreateOpencodeClient,
 }))
 
-mock.module("../../shared/port-utils", () => ({
+vi.mock("../../shared/port-utils", () => ({
   isPortAvailable: mockIsPortAvailable,
   getAvailableServerPort: mockGetAvailableServerPort,
   DEFAULT_SERVER_PORT: 4096,
 }))
 
-mock.module("./opencode-binary-resolver", () => ({
+vi.mock("./opencode-binary-resolver", () => ({
   withWorkingOpencodePath: mockWithWorkingOpencodePath,
 }))
 
 afterAll(() => {
-  mock.module("@opencode-ai/sdk", () => originalSdk)
-  mock.module("../../shared/port-utils", () => originalPortUtils)
-  mock.module("./opencode-binary-resolver", () => originalBinaryResolver)
+  vi.mock("@opencode-ai/sdk", () => originalSdk)
+  vi.mock("../../shared/port-utils", () => originalPortUtils)
+  vi.mock("./opencode-binary-resolver", () => originalBinaryResolver)
 })
 
 const { createServerConnection } = await import("./server-connection")

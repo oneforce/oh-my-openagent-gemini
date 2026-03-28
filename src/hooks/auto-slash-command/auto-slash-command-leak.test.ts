@@ -14,7 +14,7 @@ const executeSlashCommandMock = mock(
   })
 )
 
-mock.module("./executor", () => ({
+vi.mock("./executor", () => ({
   executeSlashCommand: executeSlashCommandMock,
 }))
 

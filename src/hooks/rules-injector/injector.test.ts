@@ -16,7 +16,7 @@ const originalReadFileSync = fs.readFileSync.bind(fs);
 const originalStatSync = fs.statSync.bind(fs);
 const originalHomedir = os.homedir.bind(os);
 
-mock.module("node:fs", () => ({
+vi.mock("node:fs", () => ({
   ...fs,
   readFileSync: (filePath: string, encoding?: string) => {
     if (filePath === trackedRulePath) {
@@ -42,12 +42,12 @@ mock.module("node:fs", () => ({
   },
 }));
 
-mock.module("node:os", () => ({
+vi.mock("node:os", () => ({
   ...os,
   homedir: () => mockedHomeDir || originalHomedir(),
 }));
 
-mock.module("./matcher", () => ({
+vi.mock("./matcher", () => ({
   shouldApplyRule: () => ({ applies: true, reason: "matched" }),
   isDuplicateByRealPath: (realPath: string, cache: Set<string>) =>
     cache.has(realPath),

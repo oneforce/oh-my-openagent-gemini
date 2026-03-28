@@ -1,18 +1,18 @@
 
-mock.module("../../shared", () => ({
+vi.mock("../../shared", () => ({
   log: mock(() => {}),
   readConnectedProvidersCache: mock(() => null),
   readProviderModelsCache: mock(() => null),
 }))
 
-mock.module("../../shared/model-error-classifier", () => ({
+vi.mock("../../shared/model-error-classifier", () => ({
   shouldRetryError: mock(() => true),
   getNextFallback: mock((chain: Array<{ model: string }>, attempt: number) => chain[attempt]),
   hasMoreFallbacks: mock((chain: Array<{ model: string }>, attempt: number) => attempt < chain.length),
   selectFallbackProvider: mock((providers: string[]) => providers[0]),
 }))
 
-mock.module("../../shared/provider-model-id-transform", () => ({
+vi.mock("../../shared/provider-model-id-transform", () => ({
   transformModelForProvider: mock((_provider: string, model: string) => model),
 }))
 

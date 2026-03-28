@@ -9,11 +9,11 @@ describe("getSystemMcpServerNames", () => {
   beforeEach(() => {
     mkdirSync(TEST_DIR, { recursive: true })
     mkdirSync(TEST_HOME, { recursive: true })
-    mock.module("os", () => ({
+    vi.mock("os", () => ({
       homedir: () => TEST_HOME,
       tmpdir,
     }))
-    mock.module("../../shared", () => ({
+    vi.mock("../../shared", () => ({
       getClaudeConfigDir: () => join(TEST_HOME, ".claude"),
     }))
   })
@@ -235,14 +235,14 @@ describe("loadMcpConfigs", () => {
   beforeEach(() => {
     mkdirSync(TEST_DIR, { recursive: true })
     mkdirSync(TEST_HOME, { recursive: true })
-    mock.module("os", () => ({
+    vi.mock("os", () => ({
       homedir: () => TEST_HOME,
       tmpdir,
     }))
-    mock.module("../../shared", () => ({
+    vi.mock("../../shared", () => ({
       getClaudeConfigDir: () => join(TEST_HOME, ".claude"),
     }))
-    mock.module("../../shared/logger", () => ({
+    vi.mock("../../shared/logger", () => ({
       log: () => {},
     }))
   })

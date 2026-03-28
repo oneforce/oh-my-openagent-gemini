@@ -148,9 +148,9 @@ exit 2
         getCommentCheckerPath: mock(async () => "/fake"),
         startBackgroundInit: mock(() => {}),
       })
-      mock.module("./cli", cliMockFactory)
-      mock.module("./cli.ts", cliMockFactory)
-      mock.module(new URL("./cli.ts", import.meta.url).href, cliMockFactory)
+      vi.mock("./cli", cliMockFactory)
+      vi.mock("./cli.ts", cliMockFactory)
+      vi.mock(new URL("./cli.ts", import.meta.url).href, cliMockFactory)
       const concurrentRunnerBasePath = new URL("./cli-runner.ts", import.meta.url).pathname
       const concurrentModulePath = `${concurrentRunnerBasePath}?semaphore-concurrent`
       const { processWithCli } = await import(concurrentModulePath)
@@ -182,9 +182,9 @@ exit 2
         getCommentCheckerPath: mock(async () => "/fake"),
         startBackgroundInit: mock(() => {}),
       })
-      mock.module("./cli", cliMockFactory)
-      mock.module("./cli.ts", cliMockFactory)
-      mock.module(new URL("./cli.ts", import.meta.url).href, cliMockFactory)
+      vi.mock("./cli", cliMockFactory)
+      vi.mock("./cli.ts", cliMockFactory)
+      vi.mock(new URL("./cli.ts", import.meta.url).href, cliMockFactory)
       const sequentialRunnerBasePath = new URL("./cli-runner.ts", import.meta.url).pathname
       const sequentialModulePath = `${sequentialRunnerBasePath}?semaphore-sequential`
       const { processWithCli } = await import(sequentialModulePath)

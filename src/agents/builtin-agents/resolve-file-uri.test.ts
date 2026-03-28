@@ -8,7 +8,7 @@ let mockedHomeDir = ""
 let moduleImportCounter = 0
 let resolvePromptAppend: typeof import("./resolve-file-uri").resolvePromptAppend
 
-mock.module("node:os", () => ({
+vi.mock("node:os", () => ({
   ...os,
   homedir: () => mockedHomeDir || originalHomedir(),
 }))

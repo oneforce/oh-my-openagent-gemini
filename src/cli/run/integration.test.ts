@@ -18,20 +18,20 @@ const mockCreateOpencodeClient = mock(() => ({ session: {} }))
 const mockIsPortAvailable = mock(() => Promise.resolve(true))
 const mockGetAvailableServerPort = mock(() => Promise.resolve({ port: 9999, wasAutoSelected: false }))
 
-mock.module("@opencode-ai/sdk", () => ({
+vi.mock("@opencode-ai/sdk", () => ({
   createOpencode: mockCreateOpencode,
   createOpencodeClient: mockCreateOpencodeClient,
 }))
 
-mock.module("../../shared/port-utils", () => ({
+vi.mock("../../shared/port-utils", () => ({
   isPortAvailable: mockIsPortAvailable,
   getAvailableServerPort: mockGetAvailableServerPort,
   DEFAULT_SERVER_PORT: 4096,
 }))
 
 afterAll(() => {
-  mock.module("@opencode-ai/sdk", () => originalSdk)
-  mock.module("../../shared/port-utils", () => originalPortUtils)
+  vi.mock("@opencode-ai/sdk", () => originalSdk)
+  vi.mock("../../shared/port-utils", () => originalPortUtils)
 })
 
 const { createServerConnection } = await import("./server-connection")
@@ -157,7 +157,7 @@ describe("integration: --session-id", () => {
 })
 
 describe("integration: --on-complete", () => {
-  let spawnSpy: ReturnType<typeof spyOn>
+  let spawnSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     spyOn(console, "error").mockImplementation(() => {})
@@ -204,7 +204,7 @@ describe("integration: --on-complete", () => {
 describe("integration: option combinations", () => {
   let mockStdout: MockWriteStream
   let mockStderr: MockWriteStream
-  let spawnSpy: ReturnType<typeof spyOn>
+  let spawnSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     spyOn(console, "log").mockImplementation(() => {})
@@ -266,7 +266,7 @@ describe("integration: option combinations", () => {
 })
 
 describe("integration: server connection", () => {
-  let consoleSpy: ReturnType<typeof spyOn>
+  let consoleSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     consoleSpy = spyOn(console, "log").mockImplementation(() => {})

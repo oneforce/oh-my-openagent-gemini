@@ -11,20 +11,20 @@ const TEST_STORAGE_ROOT = join(tmpdir(), `atlas-final-wave-storage-${randomUUID(
 const TEST_MESSAGE_STORAGE = join(TEST_STORAGE_ROOT, "message")
 const TEST_PART_STORAGE = join(TEST_STORAGE_ROOT, "part")
 
-mock.module("../../features/hook-message-injector/constants", () => ({
+vi.mock("../../features/hook-message-injector/constants", () => ({
   OPENCODE_STORAGE: TEST_STORAGE_ROOT,
   MESSAGE_STORAGE: TEST_MESSAGE_STORAGE,
   PART_STORAGE: TEST_PART_STORAGE,
 }))
 
-mock.module("../../shared/opencode-message-dir", () => ({
+vi.mock("../../shared/opencode-message-dir", () => ({
   getMessageDir: (sessionID: string) => {
     const directoryPath = join(TEST_MESSAGE_STORAGE, sessionID)
     return existsSync(directoryPath) ? directoryPath : null
   },
 }))
 
-mock.module("../../shared/opencode-storage-detection", () => ({
+vi.mock("../../shared/opencode-storage-detection", () => ({
   isSqliteBackend: () => false,
 }))
 

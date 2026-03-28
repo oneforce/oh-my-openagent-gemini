@@ -4,7 +4,7 @@ import * as childProcess from "node:child_process"
 import { detectWorktreePath, parseWorktreeListPorcelain, listWorktrees } from "./worktree-detector"
 
 describe("detectWorktreePath", () => {
-  let execFileSyncSpy: ReturnType<typeof spyOn>
+  let execFileSyncSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     execFileSyncSpy = spyOn(childProcess, "execFileSync").mockImplementation(
@@ -142,7 +142,7 @@ describe("parseWorktreeListPorcelain", () => {
 })
 
 describe("listWorktrees", () => {
-  let execFileSyncSpy: ReturnType<typeof spyOn>
+  let execFileSyncSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     execFileSyncSpy = spyOn(childProcess, "execFileSync").mockImplementation(

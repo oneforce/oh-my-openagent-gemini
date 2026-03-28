@@ -5,10 +5,10 @@ import type { ExecutorContext } from "./executor-types"
 import * as connectedProvidersCache from "../../shared/connected-providers-cache"
 
 describe("resolveCategoryExecution", () => {
-	let connectedProvidersSpy: ReturnType<typeof spyOn> | undefined
-	let providerModelsSpy: ReturnType<typeof spyOn> | undefined
-	let hasConnectedProvidersSpy: ReturnType<typeof spyOn> | undefined
-	let hasProviderModelsSpy: ReturnType<typeof spyOn> | undefined
+	let connectedProvidersSpy: ReturnType<typeof vi.spyOn> | undefined
+	let providerModelsSpy: ReturnType<typeof vi.spyOn> | undefined
+	let hasConnectedProvidersSpy: ReturnType<typeof vi.spyOn> | undefined
+	let hasProviderModelsSpy: ReturnType<typeof vi.spyOn> | undefined
 
 	beforeEach(() => {
 		mock.restore()

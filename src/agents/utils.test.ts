@@ -670,7 +670,7 @@ describe("createBuiltinAgents with requiresProvider gating (hephaestus)", () => 
 })
 
 describe("Hephaestus environment context toggle", () => {
-  let fetchSpy: ReturnType<typeof spyOn>
+  let fetchSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     fetchSpy = spyOn(shared, "fetchAvailableModels").mockResolvedValue(
@@ -729,7 +729,7 @@ describe("Hephaestus environment context toggle", () => {
 })
 
 describe("Sisyphus and Librarian environment context toggle", () => {
-  let fetchSpy: ReturnType<typeof spyOn>
+  let fetchSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     fetchSpy = spyOn(shared, "fetchAvailableModels").mockResolvedValue(
@@ -788,7 +788,7 @@ describe("Sisyphus and Librarian environment context toggle", () => {
 })
 
 describe("Atlas is unaffected by environment context toggle", () => {
-  let fetchSpy: ReturnType<typeof spyOn>
+  let fetchSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     fetchSpy = spyOn(shared, "fetchAvailableModels").mockResolvedValue(

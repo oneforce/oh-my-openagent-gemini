@@ -4,12 +4,12 @@ import * as originalDeduplicationRecovery from "./deduplication-recovery"
 
 const attemptDeduplicationRecoveryMock = mock(async () => {})
 
-mock.module("./deduplication-recovery", () => ({
+vi.mock("./deduplication-recovery", () => ({
   attemptDeduplicationRecovery: attemptDeduplicationRecoveryMock,
 }))
 
 afterAll(() => {
-  mock.module("./deduplication-recovery", () => originalDeduplicationRecovery)
+  vi.mock("./deduplication-recovery", () => originalDeduplicationRecovery)
 })
 
 function createImmediateTimeouts(): () => void {

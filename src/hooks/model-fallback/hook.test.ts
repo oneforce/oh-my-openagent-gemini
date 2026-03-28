@@ -40,16 +40,16 @@ const transformModelForProviderMock = mock((provider: string, model: string) => 
   return model
 })
 
-mock.module("../../shared/connected-providers-cache", () => ({
+vi.mock("../../shared/connected-providers-cache", () => ({
   readConnectedProvidersCache: readConnectedProvidersCacheMock,
   readProviderModelsCache: readProviderModelsCacheMock,
 }))
 
-mock.module("../../shared/provider-model-id-transform", () => ({
+vi.mock("../../shared/provider-model-id-transform", () => ({
   transformModelForProvider: transformModelForProviderMock,
 }))
 
-mock.module("../../shared/model-error-classifier", () => ({
+vi.mock("../../shared/model-error-classifier", () => ({
   selectFallbackProvider: selectFallbackProviderMock,
 }))
 

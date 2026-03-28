@@ -5,9 +5,12 @@
 import { build } from 'esbuild';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import fs from 'fs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
+const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const externalDependencies = Object.keys(pkg.dependencies || {});
 
 await build({
   entryPoints: [path.join(root, 'src', 'mcp', 'mcp-entry.ts')],
@@ -16,7 +19,10 @@ await build({
   target: 'node20',
   format: 'cjs',
   outfile: path.join(root, 'bridge', 'mcp-server.cjs'),
-  external: ['bun', '@ast-grep/napi', '@ast-grep/cli'],
+  alias: {
+    'bun': path.join(root, 'src', 'shims', 'bun-module.ts'),
+  },
+  external: [...externalDependencies],
   minify: false,
   sourcemap: false,
   logLevel: 'info',

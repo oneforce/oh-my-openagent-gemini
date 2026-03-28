@@ -424,7 +424,7 @@ describe("start-work hook", () => {
   })
 
   describe("worktree support", () => {
-    let detectSpy: ReturnType<typeof spyOn>
+    let detectSpy: ReturnType<typeof vi.spyOn>
 
     beforeEach(() => {
       detectSpy = spyOn(worktreeDetector, "detectWorktreePath").mockReturnValue(null)

@@ -7,7 +7,7 @@ const mockHttpConnect = mock(() => Promise.reject(new Error("Mocked HTTP connect
 const mockHttpClose = mock(() => Promise.resolve())
 let lastTransportInstance: { url?: URL; options?: { requestInit?: RequestInit } } = {}
 
-mock.module("@modelcontextprotocol/sdk/client/streamableHttp.js", () => ({
+vi.mock("@modelcontextprotocol/sdk/client/streamableHttp.js", () => ({
   StreamableHTTPClientTransport: class MockStreamableHTTPClientTransport {
     constructor(public url: URL, public options?: { requestInit?: RequestInit }) {
       lastTransportInstance = { url, options }
@@ -24,7 +24,7 @@ mock.module("@modelcontextprotocol/sdk/client/streamableHttp.js", () => ({
 const mockTokens = mock(() => null as { accessToken: string; refreshToken?: string; expiresAt?: number } | null)
 const mockLogin = mock(() => Promise.resolve({ accessToken: "new-token" }))
 
-mock.module("../mcp-oauth/provider", () => ({
+vi.mock("../mcp-oauth/provider", () => ({
   McpOAuthProvider: class MockMcpOAuthProvider {
     constructor(public options: { serverUrl: string; clientId?: string; scopes?: string[] }) {}
     tokens() {

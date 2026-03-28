@@ -1,7 +1,7 @@
 
 const mockLogin = mock(() => Promise.resolve({ accessToken: "test-token", expiresAt: 1710000000 }))
 
-mock.module("../../features/mcp-oauth/provider", () => ({
+vi.mock("../../features/mcp-oauth/provider", () => ({
   McpOAuthProvider: class MockMcpOAuthProvider {
     constructor(public options: { serverUrl: string; clientId?: string; scopes?: string[] }) {}
     async login() {

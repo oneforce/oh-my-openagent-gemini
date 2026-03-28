@@ -4,8 +4,8 @@ import { resolveModelForDelegateTask } from "./model-selection"
 import * as connectedProvidersCache from "../../shared/connected-providers-cache"
 
 describe("resolveModelForDelegateTask", () => {
-	let hasConnectedProvidersSpy: ReturnType<typeof spyOn> | undefined
-	let hasProviderModelsSpy: ReturnType<typeof spyOn> | undefined
+	let hasConnectedProvidersSpy: ReturnType<typeof vi.spyOn> | undefined
+	let hasProviderModelsSpy: ReturnType<typeof vi.spyOn> | undefined
 
 	beforeEach(() => {
 		mock.restore()
@@ -136,7 +136,7 @@ describe("resolveModelForDelegateTask", () => {
 	})
 
 	describe("#given provider cache exists and connected providers are known", () => {
-		let readConnectedProvidersSpy: ReturnType<typeof spyOn> | undefined
+		let readConnectedProvidersSpy: ReturnType<typeof vi.spyOn> | undefined
 
 		beforeEach(() => {
 			hasConnectedProvidersSpy = spyOn(connectedProvidersCache, "hasConnectedProvidersCache").mockReturnValue(true)

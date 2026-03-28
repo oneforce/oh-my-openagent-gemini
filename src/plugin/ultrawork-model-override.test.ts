@@ -216,8 +216,8 @@ describe("resolveUltraworkOverride", () => {
 })
 
 describe("applyUltraworkModelOverrideOnMessage", () => {
-  let logSpy: ReturnType<typeof spyOn>
-  let dbOverrideSpy: ReturnType<typeof spyOn>
+  let logSpy: ReturnType<typeof vi.spyOn>
+  let dbOverrideSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     logSpy = spyOn(sharedModule, "log").mockImplementation(() => {})

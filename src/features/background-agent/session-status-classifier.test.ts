@@ -1,7 +1,7 @@
 import { isActiveSessionStatus, isTerminalSessionStatus } from "./session-status-classifier"
 
 const mockLog = mock()
-mock.module("../../shared", () => ({ log: mockLog }))
+vi.mock("../../shared", () => ({ log: mockLog }))
 
 describe("isActiveSessionStatus", () => {
   describe("#given a known active session status", () => {

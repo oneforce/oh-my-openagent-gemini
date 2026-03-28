@@ -29,8 +29,8 @@ const createMockContext = (overrides: {
   }
 }
 
-let consoleLogSpy: ReturnType<typeof spyOn>
-let consoleErrorSpy: ReturnType<typeof spyOn>
+let consoleLogSpy: ReturnType<typeof vi.spyOn>
+let consoleErrorSpy: ReturnType<typeof vi.spyOn>
 
 function abortAfter(abortController: AbortController, delayMs: number): void {
   setTimeout(() => abortController.abort(), delayMs)

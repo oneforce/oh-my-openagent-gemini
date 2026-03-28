@@ -27,16 +27,16 @@ const mockExecuteActions = mock<(
 const mockIsInsideTmux = mock<() => boolean>(() => true)
 const mockGetCurrentPaneId = mock<() => string | undefined>(() => "%0")
 
-mock.module("./pane-state-querier", () => ({
+vi.mock("./pane-state-querier", () => ({
   queryWindowState: mockQueryWindowState,
 }))
 
-mock.module("./action-executor", () => ({
+vi.mock("./action-executor", () => ({
   executeAction: mockExecuteAction,
   executeActions: mockExecuteActions,
 }))
 
-mock.module("../../shared/tmux", () => ({
+vi.mock("../../shared/tmux", () => ({
   isInsideTmux: mockIsInsideTmux,
   getCurrentPaneId: mockGetCurrentPaneId,
   POLL_INTERVAL_BACKGROUND_MS: 10,

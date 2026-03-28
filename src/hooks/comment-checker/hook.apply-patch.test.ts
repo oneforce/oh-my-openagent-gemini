@@ -1,7 +1,7 @@
 
 const processApplyPatchEditsWithCli = mock(async () => {})
 
-mock.module("./cli-runner", () => ({
+vi.mock("./cli-runner", () => ({
   initializeCommentCheckerCli: () => {},
   getCommentCheckerCliPathPromise: () => Promise.resolve("/tmp/fake-comment-checker"),
   isCliPathUsable: () => true,

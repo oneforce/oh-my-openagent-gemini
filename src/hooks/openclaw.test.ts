@@ -1,7 +1,7 @@
 
 const wakeOpenClawMock = mock(async () => null)
 
-mock.module("../openclaw", () => ({
+vi.mock("../openclaw", () => ({
   wakeOpenClaw: wakeOpenClawMock,
 }))
 

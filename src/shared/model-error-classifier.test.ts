@@ -3,7 +3,7 @@ const { describe, expect, test, beforeEach, mock } = require("bun:test")
 
 const readConnectedProvidersCacheMock = mock(() => null)
 
-mock.module("./connected-providers-cache", () => ({
+vi.mock("./connected-providers-cache", () => ({
   readConnectedProvidersCache: readConnectedProvidersCacheMock,
 }))
 

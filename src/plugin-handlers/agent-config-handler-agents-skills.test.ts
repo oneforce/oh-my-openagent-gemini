@@ -28,16 +28,16 @@ function createPluginConfig(): OhMyOpenCodeConfig {
 }
 
 describe("applyAgentConfig .agents skills", () => {
-  let createBuiltinAgentsSpy: ReturnType<typeof spyOn>
-  let createSisyphusJuniorAgentSpy: ReturnType<typeof spyOn>
-  let discoverConfigSourceSkillsSpy: ReturnType<typeof spyOn>
-  let discoverUserClaudeSkillsSpy: ReturnType<typeof spyOn>
-  let discoverProjectClaudeSkillsSpy: ReturnType<typeof spyOn>
-  let discoverOpencodeGlobalSkillsSpy: ReturnType<typeof spyOn>
-  let discoverOpencodeProjectSkillsSpy: ReturnType<typeof spyOn>
-  let discoverProjectAgentsSkillsSpy: ReturnType<typeof spyOn>
-  let discoverGlobalAgentsSkillsSpy: ReturnType<typeof spyOn>
-  let logSpy: ReturnType<typeof spyOn>
+  let createBuiltinAgentsSpy: ReturnType<typeof vi.spyOn>
+  let createSisyphusJuniorAgentSpy: ReturnType<typeof vi.spyOn>
+  let discoverConfigSourceSkillsSpy: ReturnType<typeof vi.spyOn>
+  let discoverUserClaudeSkillsSpy: ReturnType<typeof vi.spyOn>
+  let discoverProjectClaudeSkillsSpy: ReturnType<typeof vi.spyOn>
+  let discoverOpencodeGlobalSkillsSpy: ReturnType<typeof vi.spyOn>
+  let discoverOpencodeProjectSkillsSpy: ReturnType<typeof vi.spyOn>
+  let discoverProjectAgentsSkillsSpy: ReturnType<typeof vi.spyOn>
+  let discoverGlobalAgentsSkillsSpy: ReturnType<typeof vi.spyOn>
+  let logSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     createBuiltinAgentsSpy = spyOn(agents, "createBuiltinAgents").mockResolvedValue({

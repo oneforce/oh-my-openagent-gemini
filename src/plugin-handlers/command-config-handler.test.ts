@@ -22,18 +22,18 @@ function createPluginConfig(): OhMyOpenCodeConfig {
 }
 
 describe("applyCommandConfig", () => {
-  let loadBuiltinCommandsSpy: ReturnType<typeof spyOn>;
-  let loadUserCommandsSpy: ReturnType<typeof spyOn>;
-  let loadProjectCommandsSpy: ReturnType<typeof spyOn>;
-  let loadOpencodeGlobalCommandsSpy: ReturnType<typeof spyOn>;
-  let loadOpencodeProjectCommandsSpy: ReturnType<typeof spyOn>;
-  let discoverConfigSourceSkillsSpy: ReturnType<typeof spyOn>;
-  let loadUserSkillsSpy: ReturnType<typeof spyOn>;
-  let loadProjectSkillsSpy: ReturnType<typeof spyOn>;
-  let loadOpencodeGlobalSkillsSpy: ReturnType<typeof spyOn>;
-  let loadOpencodeProjectSkillsSpy: ReturnType<typeof spyOn>;
-  let loadProjectAgentsSkillsSpy: ReturnType<typeof spyOn>;
-  let loadGlobalAgentsSkillsSpy: ReturnType<typeof spyOn>;
+  let loadBuiltinCommandsSpy: ReturnType<typeof vi.spyOn>;
+  let loadUserCommandsSpy: ReturnType<typeof vi.spyOn>;
+  let loadProjectCommandsSpy: ReturnType<typeof vi.spyOn>;
+  let loadOpencodeGlobalCommandsSpy: ReturnType<typeof vi.spyOn>;
+  let loadOpencodeProjectCommandsSpy: ReturnType<typeof vi.spyOn>;
+  let discoverConfigSourceSkillsSpy: ReturnType<typeof vi.spyOn>;
+  let loadUserSkillsSpy: ReturnType<typeof vi.spyOn>;
+  let loadProjectSkillsSpy: ReturnType<typeof vi.spyOn>;
+  let loadOpencodeGlobalSkillsSpy: ReturnType<typeof vi.spyOn>;
+  let loadOpencodeProjectSkillsSpy: ReturnType<typeof vi.spyOn>;
+  let loadProjectAgentsSkillsSpy: ReturnType<typeof vi.spyOn>;
+  let loadGlobalAgentsSkillsSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
     loadBuiltinCommandsSpy = spyOn(builtinCommands, "loadBuiltinCommands").mockReturnValue({});

@@ -32,8 +32,8 @@ function createTestAvailableModels(): Set<string> {
 }
 
 describe("sisyphus-task", () => {
-  let cacheSpy: ReturnType<typeof spyOn>
-  let providerModelsSpy: ReturnType<typeof spyOn>
+  let cacheSpy: ReturnType<typeof vi.spyOn>
+  let providerModelsSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     mock.restore()

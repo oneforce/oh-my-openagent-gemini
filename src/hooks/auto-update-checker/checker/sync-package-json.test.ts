@@ -4,7 +4,7 @@ import type { PluginEntryInfo } from "./plugin-entry"
 
 const TEST_CACHE_DIR = join(import.meta.dir, "__test-sync-cache__")
 
-mock.module("../constants", () => ({
+vi.mock("../constants", () => ({
   CACHE_DIR: TEST_CACHE_DIR,
   PACKAGE_NAME: "oh-my-opencode",
   NPM_REGISTRY_URL: "https://registry.npmjs.org/-/package/oh-my-opencode/dist-tags",
@@ -17,7 +17,7 @@ mock.module("../constants", () => ({
   getWindowsAppdataDir: () => null,
 }))
 
-mock.module("../../../shared/logger", () => ({
+vi.mock("../../../shared/logger", () => ({
   log: () => {},
 }))
 
@@ -254,7 +254,7 @@ describe("syncCachePackageJsonToIntent", () => {
       const originalWriteFileSync = fs.writeFileSync
       const originalRenameSync = fs.renameSync
 
-      mock.module("node:fs", () => ({
+      vi.mock("node:fs", () => ({
         ...fs,
         writeFileSync: mock(() => {
           throw new Error("EACCES: permission denied")
@@ -277,7 +277,7 @@ describe("syncCachePackageJsonToIntent", () => {
         expect(result.synced).toBe(false)
         expect(result.error).toBe("write_error")
       } finally {
-        mock.module("node:fs", () => ({
+        vi.mock("node:fs", () => ({
           ...fs,
           writeFileSync: originalWriteFileSync,
           renameSync: originalRenameSync,
@@ -301,7 +301,7 @@ describe("syncCachePackageJsonToIntent", () => {
 
       let tempFilePath: string | null = null
 
-      mock.module("node:fs", () => ({
+      vi.mock("node:fs", () => ({
         ...fs,
         writeFileSync: mock((path: string, data: string) => {
           tempFilePath = path
@@ -329,7 +329,7 @@ describe("syncCachePackageJsonToIntent", () => {
         expect(tempFilePath).not.toBeNull()
         expect(existsSync(tempFilePath!)).toBe(false)
       } finally {
-        mock.module("node:fs", () => ({
+        vi.mock("node:fs", () => ({
           ...fs,
           writeFileSync: originalWriteFileSync,
           renameSync: originalRenameSync,

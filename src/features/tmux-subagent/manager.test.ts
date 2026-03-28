@@ -40,7 +40,7 @@ const mockTmuxDeps: TmuxUtilDeps = {
   getCurrentPaneId: mockGetCurrentPaneId,
 }
 
-mock.module('./pane-state-querier', () => ({
+vi.mock('./pane-state-querier', () => ({
   queryWindowState: mockQueryWindowState,
   paneExists: mockPaneExists,
   getRightmostAgentPane: (state: WindowState) =>
@@ -53,13 +53,13 @@ mock.module('./pane-state-querier', () => ({
       : null,
 }))
 
-mock.module('./action-executor', () => ({
+vi.mock('./action-executor', () => ({
   executeActions: mockExecuteActions,
   executeAction: mockExecuteAction,
   executeActionWithDeps: mockExecuteAction,
 }))
 
-mock.module('../../shared/tmux', () => {
+vi.mock('../../shared/tmux', () => {
   const { isInsideTmux, getCurrentPaneId } = require('../../shared/tmux/tmux-utils')
   const { POLL_INTERVAL_BACKGROUND_MS, SESSION_TIMEOUT_MS, SESSION_MISSING_GRACE_MS } = require('../../shared/tmux/constants')
   return {

@@ -27,7 +27,7 @@ describe("executeOnCompleteHook", () => {
     } satisfies ReturnType<typeof spawnWithWindowsHideModule.spawnWithWindowsHide>
   }
 
-  let logSpy: ReturnType<typeof spyOn<typeof loggerModule, "log">>
+  let logSpy: ReturnType<typeof vi.spyOn<typeof loggerModule, "log">>
 
   beforeEach(() => {
     logSpy = spyOn(loggerModule, "log").mockImplementation(() => {})

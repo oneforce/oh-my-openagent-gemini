@@ -114,7 +114,7 @@ export function createToolRegistry(args: {
     getSessionID: getSessionIDForMcp,
     gitMasterConfig: pluginConfig.git_master,
     browserProvider: skillContext.browserProvider,
-    nativeSkills: "skills" in ctx ? (ctx as { skills: SkillLoadOptions["nativeSkills"] }).skills : undefined,
+    nativeSkills: "skills" in ctx ? (ctx as unknown as { skills: SkillLoadOptions["nativeSkills"] }).skills : undefined,
   })
 
   // task_system defaults to true since v3.14 — delegation (oracle, subagents) requires it

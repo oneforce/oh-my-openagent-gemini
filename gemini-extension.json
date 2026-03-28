@@ -1,0 +1,27 @@
+{
+  "name": "oh-my-openagent",
+  "version": "3.11.0",
+  "description": "The Best AI Agent Harness - Multi-Model Orchestration, Parallel Background Agents, and Crafted LSP/AST Tools for Gemini Code CLI",
+  "contextFileName": "GEMINI.md",
+  "author": {
+    "name": "YeonGyu-Kim"
+  },
+  "repository": "https://github.com/code-yeongyu/oh-my-openagent",
+  "homepage": "https://github.com/code-yeongyu/oh-my-openagent#readme",
+  "license": "SUL-1.0",
+  "keywords": [
+    "gemini-code-cli",
+    "extension",
+    "multi-agent",
+    "orchestration",
+    "sisyphus",
+    "hephaestus"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {
+    "omo-tools": {
+      "command": "node",
+      "args": ["${extensionPath}${/}bridge${/}mcp-server.cjs"]
+    }
+  }
+}

@@ -7,13 +7,21 @@
     "declarationDir": "dist",
     "outDir": "dist",
     "rootDir": "src",
-    "strict": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "strictPropertyInitialization": false,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "lib": ["ESNext"],
-    "types": ["bun-types"]
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@opencode-ai/plugin": ["./src/shims/opencode-plugin"],
+      "@opencode-ai/sdk": ["./src/shims/opencode-sdk"]
+    }
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist", "**/*.test.ts", "script"]

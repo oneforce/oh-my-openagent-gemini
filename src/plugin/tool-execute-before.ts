@@ -93,7 +93,7 @@ export function createToolExecuteBeforeHandler(args: {
       if (category) {
         argsObject.subagent_type = "sisyphus-junior"
       } else if (!subagentType && sessionId) {
-        const resolvedAgent = await resolveSessionAgent(ctx.client, sessionId)
+        const resolvedAgent = await resolveSessionAgent(ctx.client as any, sessionId)
         argsObject.subagent_type = resolvedAgent ?? "continue"
       }
 

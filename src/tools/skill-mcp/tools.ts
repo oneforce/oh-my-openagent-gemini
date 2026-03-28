@@ -88,7 +88,8 @@ function parseArguments(argsJson: string | Record<string, unknown> | undefined):
   }
   try {
     // Strip outer single quotes if present (common in LLM output)
-    const jsonStr = argsJson.startsWith("'") && argsJson.endsWith("'") ? argsJson.slice(1, -1) : argsJson
+    const strArgs = argsJson as string
+    const jsonStr = strArgs.startsWith("'") && strArgs.endsWith("'") ? strArgs.slice(1, -1) : strArgs
 
     const parsed = JSON.parse(jsonStr)
     if (typeof parsed !== "object" || parsed === null) {

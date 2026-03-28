@@ -134,7 +134,7 @@ export function createEventHandler(args: {
   hooks: CreatedHooks;
 }): (input: EventInput) => Promise<void> {
   const { ctx, firstMessageVariantGate, managers, hooks } = args;
-  const pluginContext = ctx as {
+  const pluginContext = ctx as unknown as {
     directory: string;
     client: {
       session: {

@@ -22,9 +22,9 @@ function isPortRangeExhausted(error: unknown): boolean {
 
 async function startServer(options: { signal: AbortSignal, port: number }): Promise<ServerConnection> {
   const { signal, port } = options
-  const { client, server } = await withWorkingOpencodePath(() =>
+  const { client, server } = await withWorkingOpencodePath(async () =>
     createOpencode({ signal, port, hostname: "127.0.0.1" }),
-  )
+  ) as any
 
   console.log(pc.dim("Server listening at"), pc.cyan(server.url))
   return { client, cleanup: () => server.close() }

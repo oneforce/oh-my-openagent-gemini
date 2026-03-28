@@ -133,9 +133,10 @@ Create the work plan directly - that's your job as the planning agent.`,
       const resolutionSkipped = resolution && 'skipped' in resolution
 
       if (resolution && !resolutionSkipped) {
-        const normalized = normalizeModelFormat(resolution.model)
+        const resolvedRes = resolution as Exclude<typeof resolution, { skipped?: true; } | null | undefined>
+        const normalized = normalizeModelFormat(resolvedRes.model)
         if (normalized) {
-          const variantToUse = agentOverride?.variant ?? resolution.variant
+          const variantToUse = agentOverride?.variant ?? resolvedRes.variant
           categoryModel = variantToUse ? { ...normalized, variant: variantToUse } : normalized
         }
       } else if (resolutionSkipped && (agentOverride?.model ?? agentCategoryModel)) {

@@ -66,17 +66,18 @@ async function fetchAuthorizationServerMetadata(issuer: string, resource: string
   const metadata = await fetchMetadata(metadataUrl)
 
   if (!metadata.ok) {
-    if (metadata.status === 404 && issuerPath !== "") {
+    const errMeta = metadata as { ok: false; status: number }
+    if (errMeta.status === 404 && issuerPath !== "") {
       const rootMetadataUrl = new URL("/.well-known/oauth-authorization-server", issuerUrl).toString()
       const rootMetadata = await fetchMetadata(rootMetadataUrl)
       if (rootMetadata.ok) {
         return parseMetadataFields(rootMetadata.json, resource)
       }
     }
-    if (metadata.status === 404) {
+    if (errMeta.status === 404) {
       throw new Error("OAuth authorization server metadata not found")
     }
-    throw new Error(`OAuth authorization server metadata fetch failed (${metadata.status})`)
+    throw new Error(`OAuth authorization server metadata fetch failed (${errMeta.status})`)
   }
 
   return parseMetadataFields(metadata.json, resource)
@@ -110,8 +111,9 @@ export async function discoverOAuthServerMetadata(resource: string): Promise<OAu
       return fetchAuthorizationServerMetadata(authServers[0], resource)
     }
 
-    if (prmResponse.status !== 404) {
-      throw new Error(`OAuth protected resource metadata fetch failed (${prmResponse.status})`)
+    const prmErr = prmResponse as { ok: false; status: number }
+    if (prmErr.status !== 404) {
+      throw new Error(`OAuth protected resource metadata fetch failed (${prmErr.status})`)
     }
 
     return fetchAuthorizationServerMetadata(resourceKey, resource)

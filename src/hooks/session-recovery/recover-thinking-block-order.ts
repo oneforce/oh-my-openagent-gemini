@@ -52,7 +52,7 @@ async function recoverThinkingBlockOrderFromSDK(
   if (targetIndex !== null) {
     const targetMessageID = await findMessageByIndexNeedingThinkingFromSDK(client, sessionID, targetIndex)
     if (targetMessageID) {
-      return prependThinkingPartAsync(client, sessionID, targetMessageID)
+      return prependThinkingPartAsync(client as any, sessionID, targetMessageID)
     }
   }
 
@@ -63,7 +63,7 @@ async function recoverThinkingBlockOrderFromSDK(
 
   let anySuccess = false
   for (const messageID of orphanMessages) {
-    if (await prependThinkingPartAsync(client, sessionID, messageID)) {
+    if (await prependThinkingPartAsync(client as any, sessionID, messageID)) {
       anySuccess = true
     }
   }

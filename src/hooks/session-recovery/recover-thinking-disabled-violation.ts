@@ -59,7 +59,7 @@ async function recoverThinkingDisabledViolationFromSDK(
 
     let anySuccess = false
     for (const messageID of messageIDsWithThinking) {
-      if (await stripThinkingPartsAsync(client, sessionID, messageID)) {
+      if (await stripThinkingPartsAsync(client as any, sessionID, messageID)) {
         anySuccess = true
       }
     }

@@ -1,0 +1,99 @@
+{
+  "description": "Oh My OpenAgent orchestration hooks for Gemini CLI",
+  "hooks": {
+    "BeforeAgent": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${extensionPath}${/}scripts${/}run.cjs\" \"${extensionPath}${/}scripts${/}keyword-detector.mjs\"",
+            "timeout": 5000
+          },
+          {
+            "type": "command",
+            "command": "node \"${extensionPath}${/}scripts${/}run.cjs\" \"${extensionPath}${/}scripts${/}skill-injector.mjs\"",
+            "timeout": 3000
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${extensionPath}${/}scripts${/}run.cjs\" \"${extensionPath}${/}scripts${/}session-start.mjs\"",
+            "timeout": 5000
+          }
+        ]
+      }
+    ],
+    "BeforeTool": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${extensionPath}${/}scripts${/}run.cjs\" \"${extensionPath}${/}scripts${/}pre-tool-enforcer.mjs\"",
+            "timeout": 3000
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${extensionPath}${/}scripts${/}run.cjs\" \"${extensionPath}${/}scripts${/}post-tool-verifier.mjs\"",
+            "timeout": 3000
+          }
+        ]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${extensionPath}${/}scripts${/}run.cjs\" \"${extensionPath}${/}scripts${/}context-guard-stop.mjs\"",
+            "timeout": 5000
+          },
+          {
+            "type": "command",
+            "command": "node \"${extensionPath}${/}scripts${/}run.cjs\" \"${extensionPath}${/}scripts${/}persistent-mode.cjs\"",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "PreCompress": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${extensionPath}${/}scripts${/}run.cjs\" \"${extensionPath}${/}scripts${/}pre-compact.mjs\"",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${extensionPath}${/}scripts${/}run.cjs\" \"${extensionPath}${/}scripts${/}session-end.mjs\"",
+            "timeout": 30000
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -54,10 +54,10 @@ export async function executeSyncTask(
 
     if (!createSessionResult.ok) {
       spawnReservation?.rollback()
-      return createSessionResult.error
+      return (createSessionResult as any).error
     }
 
-    const sessionID = createSessionResult.sessionID
+    const sessionID = (createSessionResult as any).sessionID
     spawnReservation?.commit()
     syncSessionID = sessionID
     subagentSessions.add(sessionID)
@@ -144,9 +144,10 @@ export async function executeSyncTask(
 
       const result = await deps.fetchSyncResult(client, sessionID)
       if (!result.ok) {
-        return result.error
+        return (result as any).error
       }
 
+      const textContent = (result as any).textContent
       const duration = formatDuration(startTime)
 
       // 检测模型路由是否与父 session 不同，给用户可见的提示

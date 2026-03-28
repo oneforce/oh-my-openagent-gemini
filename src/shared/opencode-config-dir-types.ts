@@ -1,4 +1,4 @@
-export type OpenCodeBinaryType = "opencode" | "opencode-desktop"
+export type OpenCodeBinaryType = "opencode" | "opencode-desktop" | "gemini-cli"
 
 export type OpenCodeConfigDirOptions = {
   binary: OpenCodeBinaryType

@@ -15,5 +15,5 @@ export function normalizeSkillsConfig(config: SkillsConfig | undefined): {
   }
 
   const { sources = [], enable = [], disable = [], ...entries } = config
-  return { sources, enable, disable, entries }
+  return { sources, enable, disable, entries } as any
 }

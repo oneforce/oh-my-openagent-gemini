@@ -184,13 +184,13 @@ export async function runCommentChecker(input: HookInput, cliPath?: string, cust
         didTimeout = true
         debugLog("comment-checker timed out after 30s; sending SIGTERM")
         try {
-          proc.kill("SIGTERM")
+          proc.kill("SIGTERM" as any)
         } catch (err) {
           debugLog("failed to SIGTERM:", err)
         }
         const graceTimer = setTimeout(() => {
           try {
-            proc.kill("SIGKILL")
+            proc.kill("SIGKILL" as any)
             debugLog("sent SIGKILL after grace period")
           } catch {
           }

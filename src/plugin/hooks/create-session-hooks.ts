@@ -77,19 +77,19 @@ export function createSessionHooks(args: {
 
   const contextWindowMonitor = isHookEnabled("context-window-monitor")
     ? safeHook("context-window-monitor", () =>
-        createContextWindowMonitorHook(ctx, modelCacheState))
+        createContextWindowMonitorHook(ctx as any, modelCacheState))
     : null
 
   const preemptiveCompaction =
     isHookEnabled("preemptive-compaction") &&
     pluginConfig.experimental?.preemptive_compaction
       ? safeHook("preemptive-compaction", () =>
-          createPreemptiveCompactionHook(ctx, pluginConfig, modelCacheState))
+          createPreemptiveCompactionHook(ctx as any, pluginConfig, modelCacheState))
       : null
 
   const sessionRecovery = isHookEnabled("session-recovery")
     ? safeHook("session-recovery", () =>
-        createSessionRecoveryHook(ctx, { experimental: pluginConfig.experimental }))
+        createSessionRecoveryHook(ctx as any, { experimental: pluginConfig.experimental }))
     : null
 
   let sessionNotification: ReturnType<typeof createSessionNotification> | null = null
@@ -177,12 +177,12 @@ export function createSessionHooks(args: {
 
   const anthropicContextWindowLimitRecovery = isHookEnabled("anthropic-context-window-limit-recovery")
     ? safeHook("anthropic-context-window-limit-recovery", () =>
-        createAnthropicContextWindowLimitRecoveryHook(ctx, { experimental: pluginConfig.experimental, pluginConfig }))
+        createAnthropicContextWindowLimitRecoveryHook(ctx as any, { experimental: pluginConfig.experimental, pluginConfig }))
     : null
 
   const autoUpdateChecker = isHookEnabled("auto-update-checker")
     ? safeHook("auto-update-checker", () =>
-        createAutoUpdateCheckerHook(ctx, {
+        createAutoUpdateCheckerHook(ctx as any, {
           showStartupToast: isHookEnabled("startup-toast"),
           isSisyphusEnabled: pluginConfig.sisyphus_agent?.disabled !== true,
           autoUpdate: pluginConfig.auto_update ?? true,
@@ -204,7 +204,7 @@ export function createSessionHooks(args: {
 
   const ralphLoop = isHookEnabled("ralph-loop")
     ? safeHook("ralph-loop", () =>
-        createRalphLoopHook(ctx, {
+        createRalphLoopHook(ctx as any, {
           config: pluginConfig.ralph_loop,
           checkSessionExists: async (sessionId) => await sessionExists(sessionId),
         }))
@@ -236,7 +236,7 @@ export function createSessionHooks(args: {
 
   const noHephaestusNonGpt = isHookEnabled("no-hephaestus-non-gpt")
     ? safeHook("no-hephaestus-non-gpt", () =>
-      createNoHephaestusNonGptHook(ctx, {
+      createNoHephaestusNonGptHook(ctx as any, {
         allowNonGptModel: pluginConfig.agents?.hephaestus?.allow_non_gpt_model,
       }))
     : null
@@ -259,7 +259,7 @@ export function createSessionHooks(args: {
 
   const runtimeFallback = isHookEnabled("runtime-fallback")
     ? safeHook("runtime-fallback", () =>
-        createRuntimeFallbackHook(ctx, {
+        createRuntimeFallbackHook(ctx as any, {
           config: runtimeFallbackConfig,
           pluginConfig,
         }))

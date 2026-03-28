@@ -93,14 +93,14 @@ export async function run(options: RunOptions): Promise<number> {
         abortController,
         verbose: options.verbose ?? false,
       }
-      const events = await client.event.subscribe({ query: { directory } })
+      const events = await (client as any).event.subscribe({ query: { directory } })
       const eventState = createEventState()
       eventState.agentColorsByName = await loadAgentProfileColors(client)
       const eventProcessor = processEvents(ctx, events.stream, eventState).catch(
         () => {},
       )
 
-      await client.session.promptAsync({
+      await (client as any).session.promptAsync({
         path: { id: sessionID },
         body: {
           agent: resolvedAgent,

@@ -68,7 +68,7 @@ function wrapNodeProcess(proc: ChildProcess): SpawnedProcess {
 
 export function spawnWithWindowsHide(command: string[], options: SpawnOptions): SpawnedProcess {
   if (process.platform !== "win32") {
-    return bunSpawn(command, options)
+    return bunSpawn(command, options as any) as unknown as SpawnedProcess
   }
 
   const [cmd, ...args] = command

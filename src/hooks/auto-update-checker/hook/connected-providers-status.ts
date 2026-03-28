@@ -12,7 +12,7 @@ export async function updateAndShowConnectedProvidersCacheStatus(ctx: PluginInpu
     let timeoutId: ReturnType<typeof setTimeout> | undefined
     try {
       await Promise.race([
-        updateConnectedProvidersCache(ctx.client),
+        updateConnectedProvidersCache(ctx.client as any),
         new Promise<never>((_, reject) => {
           timeoutId = setTimeout(() => reject(new Error("Cache update timed out")), CACHE_UPDATE_TIMEOUT_MS)
         }),
@@ -40,7 +40,7 @@ export async function updateAndShowConnectedProvidersCacheStatus(ctx: PluginInpu
       log("[auto-update-checker] Connected providers cache created on first run")
     }
   } else {
-    updateConnectedProvidersCache(ctx.client).catch((err) => {
+    updateConnectedProvidersCache(ctx.client as any).catch((err) => {
       log("[auto-update-checker] Background cache update failed", { error: String(err) })
     })
     log("[auto-update-checker] Connected providers cache exists, updating in background")

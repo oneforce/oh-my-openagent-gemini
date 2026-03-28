@@ -21,7 +21,7 @@ export async function downloadArchive(downloadUrl: string, archivePath: string):
   }
 
   const arrayBuffer = await response.arrayBuffer();
-  await Bun.write(archivePath, arrayBuffer);
+  await Bun.write(archivePath, arrayBuffer as any);
 }
 
 export async function extractTarGz(

@@ -21,7 +21,7 @@ function applyCategoryParams(base: DelegatedModelConfig, config: CategoryConfig)
   if (config.top_p !== undefined) result.top_p = config.top_p
   if (config.maxTokens !== undefined) result.maxTokens = config.maxTokens
   if (config.reasoningEffort !== undefined) result.reasoningEffort = config.reasoningEffort
-  if (config.thinking !== undefined) result.thinking = config.thinking
+  if (config.thinking !== undefined) result.thinking = config.thinking as any
   return result
 }
 
@@ -134,12 +134,13 @@ Available categories: ${allCategoryNames}`,
     if (resolution && "skipped" in resolution) {
       isModelResolutionSkipped = true
     } else if (resolution) {
+      const resolvedRes = resolution as Exclude<typeof resolution, { skipped?: true; } | null | undefined>
       const {
         model: resolvedModel,
         variant: resolvedVariant,
         fallbackEntry: resolvedFallbackEntry,
         matchedFallback: resolvedMatchedFallback,
-      } = resolution
+      } = resolvedRes
       fallbackEntry = resolvedFallbackEntry
       matchedFallback = resolvedMatchedFallback === true
       actualModel = resolvedModel

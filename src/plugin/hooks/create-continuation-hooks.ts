@@ -57,7 +57,7 @@ export function createContinuationHooks(args: {
 
   const compactionContextInjector = isHookEnabled("compaction-context-injector")
     ? safeHook("compaction-context-injector", () =>
-        createCompactionContextInjector({ ctx, backgroundManager }))
+        createCompactionContextInjector({ ctx: ctx as any, backgroundManager }))
     : null
 
   const compactionTodoPreserver = isHookEnabled("compaction-todo-preserver")

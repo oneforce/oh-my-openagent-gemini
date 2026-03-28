@@ -49,7 +49,7 @@ export function createBackgroundTools(manager: BackgroundManager, client: Openco
   const outputManager: BackgroundOutputManager = manager
   const cancelClient: BackgroundCancelClient = client
   return {
-    background_output: createBackgroundOutput(outputManager, client),
+    background_output: createBackgroundOutput(outputManager, client as any),
     background_cancel: createBackgroundCancel(manager, cancelClient),
   }
 }

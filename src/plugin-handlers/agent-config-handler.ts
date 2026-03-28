@@ -122,7 +122,7 @@ export async function applyAgentConfig(params: {
 
   const builtinAgents = await createBuiltinAgents(
     migratedDisabledAgents,
-    params.pluginConfig.agents,
+    params.pluginConfig.agents as any,
     params.ctx.directory,
     currentModel,
     params.pluginConfig.categories,

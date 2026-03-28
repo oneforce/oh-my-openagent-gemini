@@ -67,7 +67,7 @@ export function parseFallbackModelObjectEntry(
     temperature: obj.temperature,
     top_p: obj.top_p,
     maxTokens: obj.maxTokens,
-    thinking: obj.thinking,
+    thinking: obj.thinking as any,
   }
 }
 

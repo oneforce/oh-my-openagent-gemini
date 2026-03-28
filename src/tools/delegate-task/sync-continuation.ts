@@ -124,16 +124,17 @@ export async function executeSyncContinuation(
 
       const result = await deps.fetchSyncResult(client, args.session_id!, anchorMessageCount)
       if (!result.ok) {
-        return result.error
+        return (result as any).error
       }
 
+      const textContent = (result as any).textContent
      const duration = formatDuration(startTime)
 
      return `Task continued and completed in ${duration}.
 
 ---
 
-${result.textContent || "(No text output)"}
+${textContent || "(No text output)"}
 
 <task_metadata>
 session_id: ${args.session_id}

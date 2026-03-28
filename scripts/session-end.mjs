@@ -14,7 +14,7 @@ const cwd = process.cwd();
 const sessionId = process.env.GEMINI_SESSION_ID || '';
 
 if (sessionId) {
-  const sessionDir = path.join(cwd, '.omg', 'state', 'sessions', sessionId);
+  const sessionDir = path.join(cwd, '.omog', 'state', 'sessions', sessionId);
   if (fs.existsSync(sessionDir)) {
     const endMetadata = {
       endedAt: new Date().toISOString(),

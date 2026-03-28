@@ -14,8 +14,8 @@ import path from 'path';
 const cwd = process.cwd();
 const sessionId = process.env.GEMINI_SESSION_ID || `session-${Date.now()}`;
 
-// Create .omg state directory if needed
-const omgDir = path.join(cwd, '.omg');
+// Create .omog state directory if needed
+const omgDir = path.join(cwd, '.omog');
 const stateDir = path.join(omgDir, 'state');
 const sessionDir = path.join(stateDir, 'sessions', sessionId);
 

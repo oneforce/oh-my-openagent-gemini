@@ -1,4 +1,3 @@
-import { describe, expect, test } from "bun:test"
 import { createFirstMessageVariantGate } from "./first-message-variant"
 
 describe("createFirstMessageVariantGate", () => {

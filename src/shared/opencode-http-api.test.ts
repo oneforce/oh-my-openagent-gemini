@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "bun:test"
+import { vi } from "vitest"
 import { getServerBaseUrl, patchPart, deletePart } from "./opencode-http-api"
 
 // Mock fetch globally

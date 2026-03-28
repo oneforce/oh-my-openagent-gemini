@@ -1,6 +1,5 @@
 /// <reference types="bun-types" />
 
-import { describe, expect, it } from "bun:test"
 import { createTimestampTransformer, createTimestampedStdoutController } from "./timestamp-output"
 
 interface MockWriteStream {

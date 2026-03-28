@@ -1,6 +1,5 @@
 /// <reference types="bun-types" />
 
-import { describe, expect, test } from "bun:test"
 import { parseGitStatusPorcelainLine } from "./parse-status-porcelain-line"
 
 describe("parseGitStatusPorcelainLine", () => {

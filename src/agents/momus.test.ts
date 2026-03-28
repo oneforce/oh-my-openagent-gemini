@@ -1,4 +1,3 @@
-import { describe, test, expect } from "bun:test"
 import { MOMUS_SYSTEM_PROMPT } from "./momus"
 
 function escapeRegExp(value: string) {

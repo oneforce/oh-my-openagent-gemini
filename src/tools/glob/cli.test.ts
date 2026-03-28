@@ -1,4 +1,3 @@
-import { describe, it, expect } from "bun:test"
 import { buildRgArgs, buildFindArgs, buildPowerShellCommand } from "./cli"
 
 describe("buildRgArgs", () => {

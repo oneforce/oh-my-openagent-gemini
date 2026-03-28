@@ -1,4 +1,3 @@
-import { describe, expect, it } from "bun:test"
 import { shellEscapeForDoubleQuotedCommand } from "../../shell-env"
 
 describe("given a serverUrl with shell metacharacters", () => {

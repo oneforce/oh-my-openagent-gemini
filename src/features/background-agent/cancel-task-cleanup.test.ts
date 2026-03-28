@@ -1,6 +1,5 @@
 import { tmpdir } from "node:os"
 import type { PluginInput } from "@opencode-ai/plugin"
-import { afterEach, describe, expect, test } from "bun:test"
 import { ConcurrencyManager } from "./concurrency"
 import { BackgroundManager } from "./manager"
 import type { BackgroundTask, LaunchInput } from "./types"

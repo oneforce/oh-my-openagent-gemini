@@ -1,4 +1,3 @@
-import { describe, it, expect } from "bun:test"
 import { Command } from "commander"
 import { createMcpOAuthCommand } from "./index"
 

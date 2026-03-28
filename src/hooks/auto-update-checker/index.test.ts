@@ -1,4 +1,3 @@
-import { describe, test, expect } from "bun:test"
 import { isPrereleaseVersion, isDistTag, isPrereleaseOrDistTag, extractChannel } from "./index"
 
 describe("auto-update-checker", () => {

@@ -1,6 +1,5 @@
 /// <reference types="bun-types" />
 
-import { beforeEach, describe, expect, it, mock, spyOn } from "bun:test";
 import { resolveSession } from "./session-resolver";
 import type { OpencodeClient } from "./types";
 

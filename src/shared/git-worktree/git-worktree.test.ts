@@ -1,6 +1,5 @@
 /// <reference types="bun-types" />
 
-import { describe, expect, test } from "bun:test"
 import { formatFileChanges, parseGitDiffNumstat, parseGitStatusPorcelain } from "./index"
 
 describe("git-worktree", () => {

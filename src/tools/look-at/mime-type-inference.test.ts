@@ -1,4 +1,3 @@
-import { describe, expect, test } from "bun:test"
 import { extractBase64Data, inferMimeTypeFromBase64, inferMimeTypeFromFilePath } from "./mime-type-inference"
 
 describe("mime type inference", () => {

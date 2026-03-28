@@ -1,4 +1,3 @@
-import { describe, it, expect } from "bun:test"
 import { truncateDescription } from "./truncate-description"
 
 describe("truncateDescription", () => {

@@ -1,6 +1,5 @@
 /// <reference types="bun-types" />
 
-import { describe, it, expect } from "bun:test"
 import { mapClaudeModelToOpenCode } from "./claude-model-mapper"
 
 describe("mapClaudeModelToOpenCode", () => {

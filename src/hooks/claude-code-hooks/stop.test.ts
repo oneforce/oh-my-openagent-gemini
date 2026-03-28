@@ -1,4 +1,3 @@
-import { describe, it, expect, mock, beforeEach } from "bun:test"
 import type { ClaudeHooksConfig } from "./types"
 import type { StopContext } from "./stop"
 

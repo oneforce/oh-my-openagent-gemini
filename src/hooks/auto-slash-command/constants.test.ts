@@ -1,4 +1,3 @@
-import { describe, expect, it } from "bun:test"
 import { parseSlashCommand } from "./detector"
 
 describe("slash command parsing pattern", () => {

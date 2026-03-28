@@ -1,4 +1,3 @@
-import { afterEach, describe, test, expect } from "bun:test"
 
 import { createChatMessageHandler } from "./chat-message"
 import { _resetForTesting, setMainSession, subagentSessions } from "../features/claude-code-session-state"

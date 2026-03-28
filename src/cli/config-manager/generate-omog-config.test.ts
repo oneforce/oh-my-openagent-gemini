@@ -1,6 +1,5 @@
 /// <reference types="bun-types" />
 
-import { describe, expect, test } from "bun:test"
 
 import { generateOmoggConfig } from "../config-manager"
 import type { InstallConfig } from "../types"

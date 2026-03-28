@@ -1,6 +1,5 @@
 /// <reference types="bun-types/test" />
 
-import { describe, expect, it } from "bun:test"
 import { parsePaneStateOutput } from "./pane-state-parser"
 
 describe("parsePaneStateOutput", () => {

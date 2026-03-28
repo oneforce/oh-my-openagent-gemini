@@ -1,4 +1,3 @@
-import { describe, expect, it } from "bun:test"
 import { isStepUpRequired, mergeScopes, parseWwwAuthenticate } from "./step-up"
 
 describe("parseWwwAuthenticate", () => {

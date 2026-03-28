@@ -1,4 +1,3 @@
-import { describe, it, expect } from "bun:test"
 
 import { SkillMcpManager } from "../../features/skill-mcp-manager"
 import { createSkillMcpTool } from "./tools"

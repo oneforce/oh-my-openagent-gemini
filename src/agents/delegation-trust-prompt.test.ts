@@ -1,4 +1,3 @@
-import { describe, expect, test } from "bun:test"
 import { createSisyphusAgent } from "./sisyphus"
 import { createHephaestusAgent } from "./hephaestus"
 import { buildSisyphusJuniorPrompt } from "./sisyphus-junior/agent"

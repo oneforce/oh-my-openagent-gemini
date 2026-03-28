@@ -1,4 +1,3 @@
-import { describe, expect, test } from "bun:test"
 import { deepMerge, isPlainObject } from "./deep-merge"
 
 type AnyObject = Record<string, unknown>

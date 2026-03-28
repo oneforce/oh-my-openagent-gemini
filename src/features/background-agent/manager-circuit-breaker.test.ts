@@ -1,6 +1,5 @@
 /// <reference types="bun-types" />
 
-import { describe, expect, test } from "bun:test"
 import type { PluginInput } from "@opencode-ai/plugin"
 import { tmpdir } from "node:os"
 import type { BackgroundTaskConfig } from "../../config/schema"

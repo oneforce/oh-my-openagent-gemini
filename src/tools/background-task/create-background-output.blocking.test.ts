@@ -1,6 +1,5 @@
 /// <reference types="bun-types" />
 
-import { describe, expect, test } from "bun:test"
 import type { ToolContext } from "@opencode-ai/plugin/tool"
 import type { BackgroundTask } from "../../features/background-agent"
 import type { BackgroundOutputClient, BackgroundOutputManager } from "./clients"

@@ -1,4 +1,3 @@
-import { describe, expect, it } from "bun:test"
 import { addResourceToParams, getResourceIndicator } from "./resource-indicator"
 
 describe("getResourceIndicator", () => {

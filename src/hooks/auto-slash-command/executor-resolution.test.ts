@@ -1,4 +1,3 @@
-import { describe, expect, it, mock } from "bun:test"
 import type { LoadedSkill } from "../../features/opencode-skill-loader"
 
 mock.module("../../shared", () => ({

@@ -1,4 +1,3 @@
-import { describe, expect, it } from "bun:test"
 import { buildOrchestratorReminder, buildCompletionGate } from "./verification-reminders"
 
 // Test helpers for given/when/then pattern

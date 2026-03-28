@@ -1,4 +1,3 @@
-import { describe, expect, it } from "bun:test";
 import { parseRuleFrontmatter } from "./parser";
 
 describe("parseRuleFrontmatter", () => {

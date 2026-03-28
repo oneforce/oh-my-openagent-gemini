@@ -1,4 +1,3 @@
-import { describe, expect, it } from "bun:test"
 
 describe("buildMultimodalLookerFallbackChain", () => {
   it("builds fallback chain from vision-capable models", async () => {

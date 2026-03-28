@@ -1,5 +1,4 @@
 /// <reference types="bun-types" />
-import { describe, expect, test } from "bun:test"
 import type { PluginInput } from "@opencode-ai/plugin"
 import { detectCompletionInSessionMessages } from "./completion-promise-detector"
 

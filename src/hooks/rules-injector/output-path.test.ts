@@ -1,4 +1,3 @@
-import { describe, expect, it } from "bun:test";
 import { getRuleInjectionFilePath } from "./output-path";
 
 describe("getRuleInjectionFilePath", () => {

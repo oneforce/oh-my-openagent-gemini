@@ -1,4 +1,3 @@
-import { beforeEach, describe, expect, it } from "bun:test"
 import { consumeNewMessages, resetMessageCursor } from "./session-cursor"
 
 describe("consumeNewMessages", () => {

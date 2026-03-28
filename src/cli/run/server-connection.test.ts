@@ -1,4 +1,3 @@
-import { describe, it, expect, mock, beforeEach, afterEach, afterAll } from "bun:test"
 
 import * as originalSdk from "@opencode-ai/sdk"
 import * as originalPortUtils from "../../shared/port-utils"

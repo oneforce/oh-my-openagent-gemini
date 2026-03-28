@@ -1,3 +1,4 @@
+import { vi } from "vitest"
 /// <reference types="bun-types/test-globals" />
 import type { Task } from "../../features/claude-tasks/types";
 import {

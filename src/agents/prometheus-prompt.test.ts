@@ -1,4 +1,3 @@
-import { describe, test, expect } from "bun:test"
 import { PROMETHEUS_SYSTEM_PROMPT } from "./prometheus"
 import { PROMETHEUS_GPT_SYSTEM_PROMPT } from "./prometheus/gpt"
 import { PROMETHEUS_GEMINI_SYSTEM_PROMPT } from "./prometheus/gemini"

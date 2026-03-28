@@ -1,4 +1,3 @@
-import { describe, expect, it } from "bun:test"
 import * as slashcommand from "./index"
 
 describe("slashcommand module exports", () => {

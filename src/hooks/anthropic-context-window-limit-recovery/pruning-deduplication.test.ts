@@ -1,4 +1,3 @@
-import { describe, test, expect } from "bun:test"
 import { createToolSignature } from "./pruning-deduplication"
 
 describe("createToolSignature", () => {

@@ -1,4 +1,3 @@
-import { describe, expect, it, mock, beforeEach, afterEach } from "bun:test"
 import { join } from "node:path"
 
 describe("opencode-command-dirs", () => {

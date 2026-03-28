@@ -1,6 +1,5 @@
 /// <reference types="bun-types" />
 
-import { afterEach, describe, expect, mock, test } from "bun:test"
 
 import { getPluginNameWithVersion } from "../config-manager"
 

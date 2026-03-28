@@ -1,6 +1,5 @@
 /// <reference path="../../../bun-test.d.ts" />
 
-import { describe, expect, it as test } from "bun:test"
 
 import { MAX_STAGNATION_COUNT } from "./constants"
 import { handleNonIdleEvent } from "./non-idle-events"

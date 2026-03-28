@@ -1,4 +1,3 @@
-import { afterEach, describe, expect, it } from "bun:test"
 import { createWebFetchRedirectGuardHook } from "./hook"
 
 const originalFetch = globalThis.fetch

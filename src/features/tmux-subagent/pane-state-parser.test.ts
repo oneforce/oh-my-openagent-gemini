@@ -1,6 +1,5 @@
 /// <reference path="../../../bun-test.d.ts" />
 
-import { describe, expect, it } from "bun:test"
 import { parsePaneStateOutput } from "./pane-state-parser"
 
 describe("parsePaneStateOutput", () => {

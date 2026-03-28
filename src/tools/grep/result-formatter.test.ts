@@ -1,6 +1,5 @@
 /// <reference types="bun-types" />
 
-import { describe, expect, test } from "bun:test"
 
 import { formatGrepResult } from "./result-formatter"
 import type { GrepResult } from "./types"

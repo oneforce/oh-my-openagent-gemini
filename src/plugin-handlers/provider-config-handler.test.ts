@@ -1,6 +1,5 @@
 /// <reference types="bun-types" />
 
-import { describe, expect, test } from "bun:test"
 import { applyProviderConfig } from "./provider-config-handler"
 import { createModelCacheState } from "../plugin-state"
 import { clearVisionCapableModelsCache, readVisionCapableModelsCache } from "../shared/vision-capable-models-cache"

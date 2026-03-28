@@ -1,4 +1,3 @@
-import { describe, expect, it } from "bun:test"
 import { decideSpawnActions, findSpawnTarget, type SessionMapping } from "./decision-engine"
 import type { CapacityConfig, WindowState } from "./types"
 

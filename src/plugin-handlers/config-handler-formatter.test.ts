@@ -1,4 +1,3 @@
-import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test"
 
 import type { OhMyOpenCodeConfig } from "../config"
 import { createConfigHandler } from "./config-handler"

@@ -1,4 +1,3 @@
-import { describe, it, expect, mock } from "bun:test"
 import { EventEmitter } from "node:events"
 import { suppressRunInput } from "./stdin-suppression"
 

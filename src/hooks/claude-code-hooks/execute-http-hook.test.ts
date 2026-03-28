@@ -1,4 +1,3 @@
-import { describe, it, expect, mock, beforeEach, afterEach } from "bun:test"
 import type { HookHttp } from "./types"
 
 const mockFetch = mock(() =>

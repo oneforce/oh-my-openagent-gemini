@@ -1,4 +1,3 @@
-import { describe, expect, it } from "bun:test"
 import { formatLoadedCommand } from "./command-output-formatter"
 import type { CommandInfo } from "./types"
 

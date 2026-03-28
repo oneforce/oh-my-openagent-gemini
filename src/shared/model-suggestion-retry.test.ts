@@ -1,4 +1,3 @@
-import { describe, it, expect, mock } from "bun:test"
 import { parseModelSuggestion, promptWithModelSuggestionRetry, promptSyncWithModelSuggestionRetry } from "./model-suggestion-retry"
 
 describe("parseModelSuggestion", () => {

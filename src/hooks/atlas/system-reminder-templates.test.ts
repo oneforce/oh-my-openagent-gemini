@@ -1,4 +1,3 @@
-import { describe, it, expect } from "bun:test"
 import { BOULDER_CONTINUATION_PROMPT } from "./system-reminder-templates"
 
 describe("BOULDER_CONTINUATION_PROMPT", () => {

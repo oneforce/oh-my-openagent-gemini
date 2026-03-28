@@ -1,4 +1,3 @@
-import { afterEach, describe, expect, it, mock } from "bun:test"
 import type { CheckDefinition, CheckResult, DoctorResult, SystemInfo, ToolsSummary } from "./types"
 
 function createSystemInfo(): SystemInfo {

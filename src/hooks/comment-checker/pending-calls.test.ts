@@ -1,4 +1,3 @@
-import { describe, test, expect } from "bun:test"
 
 describe("pending-calls cleanup interval", () => {
   test("starts cleanup once and unrefs timer", async () => {

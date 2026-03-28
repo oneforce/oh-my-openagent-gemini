@@ -1,4 +1,3 @@
-import { describe, test, expect } from "bun:test";
 import { isGptModel, isGeminiModel, isGpt5_4Model, isMiniMaxModel } from "./types";
 
 describe("isGpt5_4Model", () => {

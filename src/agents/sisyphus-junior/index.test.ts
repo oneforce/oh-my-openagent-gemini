@@ -1,4 +1,3 @@
-import { describe, expect, test } from "bun:test"
 import {
   createSisyphusJuniorAgentWithOverrides,
   SISYPHUS_JUNIOR_DEFAULTS,

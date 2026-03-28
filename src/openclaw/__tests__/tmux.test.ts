@@ -1,4 +1,3 @@
-import { describe, expect, test } from "bun:test"
 import { analyzePaneContent } from "../tmux"
 
 describe("openclaw tmux helpers", () => {

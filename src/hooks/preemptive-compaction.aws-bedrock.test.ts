@@ -1,6 +1,5 @@
 /// <reference types="bun-types" />
 
-import { describe, expect, it, mock } from "bun:test"
 
 import { OhMyOpenCodeConfigSchema } from "../config"
 

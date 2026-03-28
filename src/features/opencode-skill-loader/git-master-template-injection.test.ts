@@ -1,6 +1,5 @@
 /// <reference types="bun-types" />
 
-import { describe, it, expect } from "bun:test"
 import { injectGitMasterConfig } from "./git-master-template-injection"
 
 const SAMPLE_TEMPLATE = [

@@ -1,6 +1,5 @@
 /// <reference types="bun-types" />
 
-import { describe, expect, it } from "bun:test"
 
 import { parseImageDimensions } from "./image-dimensions"
 

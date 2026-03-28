@@ -1,5 +1,4 @@
 /// <reference types="bun-types" />
-import { describe, expect, it } from "bun:test"
 import { detectErrorType, extractMessageIndex, extractUnavailableToolName } from "./detect-error-type"
 
 describe("detectErrorType", () => {

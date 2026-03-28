@@ -1,6 +1,5 @@
 /// <reference types="bun-types" />
 
-import { describe, it, expect } from "bun:test"
 import type { PluginInput } from "@opencode-ai/plugin"
 import { createHashlineReadEnhancerHook } from "./hook"
 import * as fs from "node:fs"

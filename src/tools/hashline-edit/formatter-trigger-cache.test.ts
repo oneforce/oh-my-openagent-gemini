@@ -1,4 +1,3 @@
-import { beforeEach, describe, expect, it, mock } from "bun:test"
 
 import { clearFormatterCache, resolveFormatters, type FormatterClient } from "./formatter-trigger"
 

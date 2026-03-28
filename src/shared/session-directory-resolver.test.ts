@@ -1,4 +1,3 @@
-import { describe, expect, test } from "bun:test"
 
 import { isWindowsAppDataDirectory, resolveSessionDirectory } from "./session-directory-resolver"
 

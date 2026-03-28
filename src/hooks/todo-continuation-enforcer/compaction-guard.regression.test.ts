@@ -1,4 +1,3 @@
-import { describe, expect, it as test } from "bun:test"
 
 import { COMPACTION_GUARD_MS } from "./constants"
 import {

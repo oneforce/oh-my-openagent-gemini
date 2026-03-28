@@ -1,4 +1,3 @@
-import { describe, test, expect } from "bun:test"
 import { getLatestVersion } from "./checker"
 
 describe("auto-update-checker/checker", () => {

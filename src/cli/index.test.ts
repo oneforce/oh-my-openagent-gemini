@@ -1,4 +1,3 @@
-import { describe, it, expect } from "bun:test"
 import packageJson from "../../package.json" with { type: "json" }
 
 describe("CLI version", () => {

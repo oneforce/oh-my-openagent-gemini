@@ -127,7 +127,7 @@ ln -s "$(pwd)" ~/.gemini/extensions/oh-my-openagent
 
 启动 Gemini CLI 后，你应该看到：
 - `GEMINI.md` 中的系统提示被自动注入
-- MCP 工具 `omo-tools` 已注册
+- MCP 工具 `omog-tools` 已注册
 - Hook 脚本在相应事件时执行
 
 ---

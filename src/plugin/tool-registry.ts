@@ -10,7 +10,7 @@ import type { PluginContext, ToolsRecord } from "./types"
 import {
   builtinTools,
   createBackgroundTools,
-  createCallOmoAgent,
+  createCallOmogAgent,
   createLookAt,
   createSkillMcpTool,
   createSkillTool,
@@ -50,7 +50,7 @@ export function createToolRegistry(args: {
   const { ctx, pluginConfig, managers, skillContext, availableCategories } = args
 
   const backgroundTools = createBackgroundTools(managers.backgroundManager, ctx.client)
-  const callOmoAgent = createCallOmoAgent(
+  const callOmoAgent = createCallOmogAgent(
     ctx,
     managers.backgroundManager,
     pluginConfig.disabled_agents ?? [],

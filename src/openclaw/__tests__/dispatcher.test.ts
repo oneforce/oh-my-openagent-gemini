@@ -55,7 +55,7 @@ describe("OpenClaw Dispatcher", () => {
     expect(result.error).toContain("Invalid URL")
   })
 
-  test("resolveCommandTimeoutMs reads OMO env fallback", () => {
+  test("resolveCommandTimeoutMs reads OMOG env fallback", () => {
     const original = process.env.OMO_OPENCLAW_COMMAND_TIMEOUT_MS
     process.env.OMO_OPENCLAW_COMMAND_TIMEOUT_MS = "4321"
 

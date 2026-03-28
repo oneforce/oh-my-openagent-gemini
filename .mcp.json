@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "omo-tools": {
+    "omog-tools": {
       "command": "node",
       "args": ["${extensionPath}${/}bridge${/}mcp-server.cjs"]
     }

@@ -41,6 +41,6 @@ export function getConfigJsonc(): string {
   return getConfigContext().paths.configJsonc
 }
 
-export function getOmoConfigPath(): string {
+export function getOmogConfigPath(): string {
   return getConfigContext().paths.omoConfig
 }

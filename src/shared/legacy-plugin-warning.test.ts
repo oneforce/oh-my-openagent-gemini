@@ -8,7 +8,7 @@ describe("checkForLegacyPluginEntry", () => {
   let testConfigDir = ""
 
   beforeEach(() => {
-    testConfigDir = join(tmpdir(), `omo-legacy-check-${Date.now()}-${Math.random().toString(36).slice(2)}`)
+    testConfigDir = join(tmpdir(), `omog-legacy-check-${Date.now()}-${Math.random().toString(36).slice(2)}`)
     mkdirSync(testConfigDir, { recursive: true })
   })
 

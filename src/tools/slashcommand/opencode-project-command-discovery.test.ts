@@ -13,7 +13,7 @@ describe("opencode project command discovery", () => {
   let tempDir = ""
 
   beforeEach(() => {
-    tempDir = mkdtempSync(join(tmpdir(), "omo-opencode-project-command-discovery-"))
+    tempDir = mkdtempSync(join(tmpdir(), "omog-opencode-project-command-discovery-"))
   })
 
   afterEach(() => {

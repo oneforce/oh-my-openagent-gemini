@@ -41,7 +41,7 @@ describe("runCliInstaller", () => {
         success: true,
         configPath: "/tmp/opencode.jsonc",
       }),
-      spyOn(configManager, "writeOmoConfig").mockReturnValue({
+      spyOn(configManager, "writeOmoggConfig").mockReturnValue({
         success: true,
         configPath: "/tmp/oh-my-opencode.jsonc",
       }),

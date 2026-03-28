@@ -2,10 +2,10 @@
 
 import { describe, expect, test } from "bun:test"
 
-import { generateOmoConfig } from "../config-manager"
+import { generateOmoggConfig } from "../config-manager"
 import type { InstallConfig } from "../types"
 
-describe("generateOmoConfig - model fallback system", () => {
+describe("generateOmoggConfig - model fallback system", () => {
   test("uses github-copilot sonnet fallback when only copilot available", () => {
     //#given
     const config: InstallConfig = {
@@ -21,7 +21,7 @@ describe("generateOmoConfig - model fallback system", () => {
     }
 
     //#when
-    const result = generateOmoConfig(config)
+    const result = generateOmoggConfig(config)
 
     //#then
     expect([
@@ -45,7 +45,7 @@ describe("generateOmoConfig - model fallback system", () => {
     }
 
     //#when
-    const result = generateOmoConfig(config)
+    const result = generateOmoggConfig(config)
 
     //#then
     expect(result.$schema).toBe("https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json")
@@ -67,7 +67,7 @@ describe("generateOmoConfig - model fallback system", () => {
     }
 
     //#when
-    const result = generateOmoConfig(config)
+    const result = generateOmoggConfig(config)
 
     //#then
     expect((result.agents as Record<string, { model: string }>).librarian.model).toBe("zai-coding-plan/glm-4.7")
@@ -89,7 +89,7 @@ describe("generateOmoConfig - model fallback system", () => {
     }
 
     //#when
-    const result = generateOmoConfig(config)
+    const result = generateOmoggConfig(config)
 
     //#then
     expect((result.agents as Record<string, { model: string; variant?: string }>).sisyphus.model).toBe("openai/gpt-5.4")
@@ -113,7 +113,7 @@ describe("generateOmoConfig - model fallback system", () => {
     }
 
     //#when
-    const result = generateOmoConfig(config)
+    const result = generateOmoggConfig(config)
 
     //#then
     expect((result.agents as Record<string, { model: string }>).explore.model).toBe("anthropic/claude-haiku-4-5")
@@ -134,7 +134,7 @@ describe("generateOmoConfig - model fallback system", () => {
     }
 
     //#when
-    const result = generateOmoConfig(config)
+    const result = generateOmoggConfig(config)
 
     //#then
     expect((result.agents as Record<string, { model: string }>).explore.model).toBe("anthropic/claude-haiku-4-5")

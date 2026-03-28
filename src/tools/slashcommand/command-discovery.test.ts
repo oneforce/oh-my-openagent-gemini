@@ -102,7 +102,7 @@ describe("slashcommand command discovery plugin integration", () => {
   let envSnapshot: EnvSnapshot
 
   beforeEach(() => {
-    tempDir = mkdtempSync(join(tmpdir(), "omo-command-discovery-test-"))
+    tempDir = mkdtempSync(join(tmpdir(), "omog-command-discovery-test-"))
     envSnapshot = {
       CLAUDE_CONFIG_DIR: process.env.CLAUDE_CONFIG_DIR,
       CLAUDE_PLUGINS_HOME: process.env.CLAUDE_PLUGINS_HOME,

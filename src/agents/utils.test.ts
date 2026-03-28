@@ -701,31 +701,31 @@ describe("Hephaestus environment context toggle", () => {
     )
   }
 
-  test("includes <omo-env> tag when disable flag is unset", async () => {
+  test("includes <omog-env> tag when disable flag is unset", async () => {
     // #when
     const agents = await buildAgents(undefined)
 
     // #then
     expect(agents.hephaestus).toBeDefined()
-    expect(agents.hephaestus.prompt).toContain("<omo-env>")
+    expect(agents.hephaestus.prompt).toContain("<omog-env>")
   })
 
-  test("includes <omo-env> tag when disable flag is false", async () => {
+  test("includes <omog-env> tag when disable flag is false", async () => {
     // #when
     const agents = await buildAgents(false)
 
     // #then
     expect(agents.hephaestus).toBeDefined()
-    expect(agents.hephaestus.prompt).toContain("<omo-env>")
+    expect(agents.hephaestus.prompt).toContain("<omog-env>")
   })
 
-  test("omits <omo-env> tag when disable flag is true", async () => {
+  test("omits <omog-env> tag when disable flag is true", async () => {
     // #when
     const agents = await buildAgents(true)
 
     // #then
     expect(agents.hephaestus).toBeDefined()
-    expect(agents.hephaestus.prompt).not.toContain("<omo-env>")
+    expect(agents.hephaestus.prompt).not.toContain("<omog-env>")
   })
 })
 
@@ -760,31 +760,31 @@ describe("Sisyphus and Librarian environment context toggle", () => {
     )
   }
 
-  test("includes <omo-env> for sisyphus and librarian when disable flag is unset", async () => {
+  test("includes <omog-env> for sisyphus and librarian when disable flag is unset", async () => {
     const agents = await buildAgents(undefined)
 
     expect(agents.sisyphus).toBeDefined()
     expect(agents.librarian).toBeDefined()
-    expect(agents.sisyphus.prompt).toContain("<omo-env>")
-    expect(agents.librarian.prompt).toContain("<omo-env>")
+    expect(agents.sisyphus.prompt).toContain("<omog-env>")
+    expect(agents.librarian.prompt).toContain("<omog-env>")
   })
 
-  test("includes <omo-env> for sisyphus and librarian when disable flag is false", async () => {
+  test("includes <omog-env> for sisyphus and librarian when disable flag is false", async () => {
     const agents = await buildAgents(false)
 
     expect(agents.sisyphus).toBeDefined()
     expect(agents.librarian).toBeDefined()
-    expect(agents.sisyphus.prompt).toContain("<omo-env>")
-    expect(agents.librarian.prompt).toContain("<omo-env>")
+    expect(agents.sisyphus.prompt).toContain("<omog-env>")
+    expect(agents.librarian.prompt).toContain("<omog-env>")
   })
 
-  test("omits <omo-env> for sisyphus and librarian when disable flag is true", async () => {
+  test("omits <omog-env> for sisyphus and librarian when disable flag is true", async () => {
     const agents = await buildAgents(true)
 
     expect(agents.sisyphus).toBeDefined()
     expect(agents.librarian).toBeDefined()
-    expect(agents.sisyphus.prompt).not.toContain("<omo-env>")
-    expect(agents.librarian.prompt).not.toContain("<omo-env>")
+    expect(agents.sisyphus.prompt).not.toContain("<omog-env>")
+    expect(agents.librarian.prompt).not.toContain("<omog-env>")
   })
 })
 
@@ -801,7 +801,7 @@ describe("Atlas is unaffected by environment context toggle", () => {
     fetchSpy.mockRestore()
   })
 
-  test("atlas prompt is unchanged and never contains <omo-env>", async () => {
+  test("atlas prompt is unchanged and never contains <omog-env>", async () => {
     const agentsDefault = await createBuiltinAgents(
       [],
       {},
@@ -836,8 +836,8 @@ describe("Atlas is unaffected by environment context toggle", () => {
 
     expect(agentsDefault.atlas).toBeDefined()
     expect(agentsDisabled.atlas).toBeDefined()
-    expect(agentsDefault.atlas.prompt).not.toContain("<omo-env>")
-    expect(agentsDisabled.atlas.prompt).not.toContain("<omo-env>")
+    expect(agentsDefault.atlas.prompt).not.toContain("<omog-env>")
+    expect(agentsDisabled.atlas.prompt).not.toContain("<omog-env>")
     expect(agentsDisabled.atlas.prompt).toBe(agentsDefault.atlas.prompt)
   })
 })

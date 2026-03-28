@@ -1,17 +1,17 @@
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs"
 import { parseJsonc } from "../../shared"
 import type { ConfigMergeResult, InstallConfig } from "../types"
-import { getConfigDir, getOmoConfigPath } from "./config-context"
+import { getConfigDir, getOmogConfigPath } from "./config-context"
 import { deepMergeRecord } from "./deep-merge-record"
 import { ensureConfigDirectoryExists } from "./ensure-config-directory-exists"
 import { formatErrorWithSuggestion } from "./format-error-with-suggestion"
-import { generateOmoConfig } from "./generate-omo-config"
+import { generateOmoggConfig } from "./generate-omog-config"
 
 function isEmptyOrWhitespace(content: string): boolean {
   return content.trim().length === 0
 }
 
-export function writeOmoConfig(installConfig: InstallConfig): ConfigMergeResult {
+export function writeOmoggConfig(installConfig: InstallConfig): ConfigMergeResult {
   try {
     ensureConfigDirectoryExists()
   } catch (err) {
@@ -22,10 +22,10 @@ export function writeOmoConfig(installConfig: InstallConfig): ConfigMergeResult 
     }
   }
 
-  const omoConfigPath = getOmoConfigPath()
+  const omoConfigPath = getOmogConfigPath()
 
   try {
-    const newConfig = generateOmoConfig(installConfig)
+    const newConfig = generateOmoggConfig(installConfig)
 
     if (existsSync(omoConfigPath)) {
       try {

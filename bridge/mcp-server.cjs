@@ -13932,7 +13932,7 @@ var StdioServerTransport = class {
 
 // src/mcp/mcp-entry.ts
 var server = new Server(
-  { name: "omo-tools", version: "3.11.0" },
+  { name: "omog-tools", version: "3.11.0" },
   { capabilities: { tools: {} } }
 );
 var TOOL_DEFINITIONS = [
@@ -14039,7 +14039,7 @@ server.setRequestHandler(
     return {
       content: [{
         type: "text",
-        text: `[OmO MCP] Tool "${name}" registered but not yet connected to implementation.
+        text: `[OmOG MCP] Tool "${name}" registered but not yet connected to implementation.
 Args: ${JSON.stringify(args, null, 2)}`
       }]
     };
@@ -14050,7 +14050,7 @@ async function main() {
   await server.connect(transport);
 }
 main().catch((error2) => {
-  process.stderr.write(`OmO MCP Server error: ${error2.message}
+  process.stderr.write(`OmOG MCP Server error: ${error2.message}
 `);
   process.exit(1);
 });

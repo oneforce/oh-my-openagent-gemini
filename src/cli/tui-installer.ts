@@ -7,7 +7,7 @@ import {
   detectCurrentConfig,
   getOpenCodeVersion,
   isOpenCodeInstalled,
-  writeOmoConfig,
+  writeOmoggConfig,
 } from "./config-manager"
 import { detectedToInitialValues, formatConfigSummary, SYMBOLS } from "./install-validators"
 import { promptInstallConfig } from "./tui-install-prompts"
@@ -54,7 +54,7 @@ export async function runTuiInstaller(args: InstallArgs, version: string): Promi
   spinner.stop(`Plugin added to ${color.cyan(pluginResult.configPath)}`)
 
   spinner.start(`Writing ${PLUGIN_NAME} configuration`)
-  const omoResult = writeOmoConfig(config)
+  const omoResult = writeOmoggConfig(config)
   if (!omoResult.success) {
     spinner.stop(`Failed to write config: ${omoResult.error}`)
     p.outro(color.red("Installation failed."))

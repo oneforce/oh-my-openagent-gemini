@@ -6678,11 +6678,15 @@ var init_agent_names = __esm({
       // Sisyphus variants → "sisyphus"
       omo: "sisyphus",
       OmO: "sisyphus",
+      omog: "sisyphus",
+      OmOG: "sisyphus",
       Sisyphus: "sisyphus",
       sisyphus: "sisyphus",
       // Prometheus variants → "prometheus"
       "OmO-Plan": "prometheus",
+      "OmOG-Plan": "prometheus",
       "omo-plan": "prometheus",
+      "omog-plan": "prometheus",
       "Planner-Sisyphus": "prometheus",
       "planner-sisyphus": "prometheus",
       "Prometheus (Planner)": "prometheus",
@@ -48410,13 +48414,13 @@ var init_model_capability_aliases = __esm({
         aliasModelID: "gemini-3.1-pro-high",
         ruleID: "gemini-3.1-pro-tier-alias",
         canonicalModelID: "gemini-3.1-pro",
-        rationale: "OmO historically encoded Gemini tier selection in the model name instead of variant metadata."
+        rationale: "OmOG historically encoded Gemini tier selection in the model name instead of variant metadata."
       },
       {
         aliasModelID: "gemini-3.1-pro-low",
         ruleID: "gemini-3.1-pro-tier-alias",
         canonicalModelID: "gemini-3.1-pro",
-        rationale: "OmO historically encoded Gemini tier selection in the model name instead of variant metadata."
+        rationale: "OmOG historically encoded Gemini tier selection in the model name instead of variant metadata."
       },
       {
         aliasModelID: "gemini-3-pro-high",
@@ -48434,7 +48438,7 @@ var init_model_capability_aliases = __esm({
         aliasModelID: "claude-opus-4-6-thinking",
         ruleID: "claude-opus-4-6-thinking-legacy-alias",
         canonicalModelID: "claude-opus-4-6",
-        rationale: "OmO historically used a legacy compatibility suffix before models.dev shipped canonical thinking variants for newer Claude families."
+        rationale: "OmOG historically used a legacy compatibility suffix before models.dev shipped canonical thinking variants for newer Claude families."
       }
     ];
     EXACT_ALIAS_RULES_BY_MODEL = new Map(
@@ -49634,7 +49638,7 @@ function getConfigJson() {
 function getConfigJsonc() {
   return getConfigContext().paths.configJsonc;
 }
-function getOmoConfigPath() {
+function getOmogConfigPath() {
   return getConfigContext().paths.omoConfig;
 }
 var configContext;
@@ -50116,12 +50120,12 @@ var init_model_fallback = __esm({
   }
 });
 
-// src/cli/config-manager/generate-omo-config.ts
-function generateOmoConfig(installConfig) {
+// src/cli/config-manager/generate-omog-config.ts
+function generateOmoggConfig(installConfig) {
   return generateModelConfig(installConfig);
 }
-var init_generate_omo_config = __esm({
-  "src/cli/config-manager/generate-omo-config.ts"() {
+var init_generate_omog_config = __esm({
+  "src/cli/config-manager/generate-omog-config.ts"() {
     init_model_fallback();
   }
 });
@@ -50149,11 +50153,11 @@ var init_deep_merge_record = __esm({
   }
 });
 
-// src/cli/config-manager/write-omo-config.ts
+// src/cli/config-manager/write-omog-config.ts
 function isEmptyOrWhitespace2(content) {
   return content.trim().length === 0;
 }
-function writeOmoConfig(installConfig) {
+function writeOmoggConfig(installConfig) {
   try {
     ensureConfigDirectoryExists();
   } catch (err) {
@@ -50163,9 +50167,9 @@ function writeOmoConfig(installConfig) {
       error: formatErrorWithSuggestion(err, "create config directory")
     };
   }
-  const omoConfigPath = getOmoConfigPath();
+  const omoConfigPath = getOmogConfigPath();
   try {
-    const newConfig = generateOmoConfig(installConfig);
+    const newConfig = generateOmoggConfig(installConfig);
     if ((0, import_node_fs8.existsSync)(omoConfigPath)) {
       try {
         const stat = (0, import_node_fs8.statSync)(omoConfigPath);
@@ -50201,15 +50205,15 @@ function writeOmoConfig(installConfig) {
   }
 }
 var import_node_fs8;
-var init_write_omo_config = __esm({
-  "src/cli/config-manager/write-omo-config.ts"() {
+var init_write_omog_config = __esm({
+  "src/cli/config-manager/write-omog-config.ts"() {
     import_node_fs8 = require("node:fs");
     init_shared();
     init_config_context();
     init_deep_merge_record();
     init_ensure_config_directory_exists();
     init_format_error_with_suggestion();
-    init_generate_omo_config();
+    init_generate_omog_config();
   }
 });
 
@@ -50317,8 +50321,8 @@ var init_opencode_binary = __esm({
 });
 
 // src/cli/config-manager/detect-current-config.ts
-function detectProvidersFromOmoConfig() {
-  const omoConfigPath = getOmoConfigPath();
+function detectProvidersFromOmogConfig() {
+  const omoConfigPath = getOmogConfigPath();
   if (!(0, import_node_fs9.existsSync)(omoConfigPath)) {
     return {
       hasOpenAI: true,
@@ -50389,7 +50393,7 @@ function detectCurrentConfig() {
   }
   const providers = openCodeConfig.provider;
   result.hasGemini = providers ? "google" in providers : false;
-  const { hasOpenAI, hasOpencodeZen, hasZaiCodingPlan, hasKimiForCoding, hasOpencodeGo } = detectProvidersFromOmoConfig();
+  const { hasOpenAI, hasOpencodeZen, hasZaiCodingPlan, hasKimiForCoding, hasOpencodeGo } = detectProvidersFromOmogConfig();
   result.hasOpenAI = hasOpenAI;
   result.hasOpencodeZen = hasOpencodeZen;
   result.hasZaiCodingPlan = hasZaiCodingPlan;
@@ -50512,8 +50516,8 @@ var init_config_manager = __esm({
     init_npm_dist_tags();
     init_plugin_name_with_version();
     init_add_plugin_to_opencode_config();
-    init_generate_omo_config();
-    init_write_omo_config();
+    init_generate_omog_config();
+    init_write_omog_config();
     init_opencode_binary();
     init_detect_current_config();
     init_bun_install();
@@ -51841,7 +51845,7 @@ async function runCliInstaller(args, version) {
     `Plugin ${isUpdate ? "verified" : "added"} ${SYMBOLS.arrow} ${import_picocolors2.default.dim(pluginResult.configPath)}`
   );
   printStep(step++, totalSteps, `Writing ${PLUGIN_NAME} configuration...`);
-  const omoResult = writeOmoConfig(config);
+  const omoResult = writeOmoggConfig(config);
   if (!omoResult.success) {
     printError(`Failed: ${omoResult.error}`);
     return 1;
@@ -52582,7 +52586,7 @@ async function runTuiInstaller(args, version) {
   }
   spinner.stop(`Plugin added to ${import_picocolors4.default.cyan(pluginResult.configPath)}`);
   spinner.start(`Writing ${PLUGIN_NAME} configuration`);
-  const omoResult = writeOmoConfig(config);
+  const omoResult = writeOmoggConfig(config);
   if (!omoResult.success) {
     spinner.stop(`Failed to write config: ${omoResult.error}`);
     Se(import_picocolors4.default.red("Installation failed."));
@@ -57643,7 +57647,7 @@ var ExperimentalConfigSchema = external_exports.object({
   plugin_load_timeout_ms: external_exports.number().min(1e3).optional(),
   /** Wrap hook creation in try/catch to prevent one failing hook from crashing the plugin (default: true at call site) */
   safe_hook_creation: external_exports.boolean().optional(),
-  /** Disable auto-injected <omo-env> context in prompts (experimental) */
+  /** Disable auto-injected <omog-env> context in prompts (experimental) */
   disable_omo_env: external_exports.boolean().optional(),
   /** Enable hashline_edit tool for improved file editing with hash-based line anchors */
   hashline_edit: external_exports.boolean().optional(),
@@ -59824,7 +59828,7 @@ var import_node_path13 = require("node:path");
 init_shared();
 var USER_CONFIG_DIR2 = getOpenCodeConfigPaths({ binary: "opencode", version: null }).configDir;
 var PROJECT_CONFIG_DIR = (0, import_node_path13.join)(process.cwd(), ".opencode");
-function loadOmoConfig() {
+function loadOmogConfig() {
   const projectDetected = detectPluginConfigFile(PROJECT_CONFIG_DIR);
   if (projectDetected.format !== "none") {
     try {
@@ -60029,7 +60033,7 @@ function collectCapabilityResolutionIssues(info) {
   return issues;
 }
 async function checkModels() {
-  const config = loadOmoConfig() ?? {};
+  const config = loadOmogConfig() ?? {};
   const info = getModelResolutionInfoWithOverrides(config);
   const available = loadAvailableModelsFromCache();
   const issues = [];

@@ -16,7 +16,7 @@ function createTemporaryDirectory(prefix: string): string {
 
 describe("discoverInstalledPlugins", () => {
   beforeEach(() => {
-    const pluginsHome = createTemporaryDirectory("omo-claude-plugins-")
+    const pluginsHome = createTemporaryDirectory("omog-claude-plugins-")
     process.env.CLAUDE_PLUGINS_HOME = pluginsHome
   })
 
@@ -35,7 +35,7 @@ describe("discoverInstalledPlugins", () => {
   it("preserves scoped package name from npm plugin keys", () => {
     //#given
     const pluginsHome = process.env.CLAUDE_PLUGINS_HOME as string
-    const installPath = join(createTemporaryDirectory("omo-plugin-install-"), "@myorg", "my-plugin")
+    const installPath = join(createTemporaryDirectory("omog-plugin-install-"), "@myorg", "my-plugin")
     mkdirSync(installPath, { recursive: true })
 
     const databasePath = join(pluginsHome, "installed_plugins.json")
@@ -70,7 +70,7 @@ describe("discoverInstalledPlugins", () => {
   it("derives package name from file URL plugin keys", () => {
     //#given
     const pluginsHome = process.env.CLAUDE_PLUGINS_HOME as string
-    const installPath = join(createTemporaryDirectory("omo-plugin-install-"), "oh-my-opencode")
+    const installPath = join(createTemporaryDirectory("omog-plugin-install-"), "oh-my-opencode")
     mkdirSync(installPath, { recursive: true })
 
     const databasePath = join(pluginsHome, "installed_plugins.json")
@@ -105,7 +105,7 @@ describe("discoverInstalledPlugins", () => {
   it("derives canonical package name from npm plugin keys", () => {
     //#given
     const pluginsHome = process.env.CLAUDE_PLUGINS_HOME as string
-    const installPath = join(createTemporaryDirectory("omo-plugin-install-"), "oh-my-openagent")
+    const installPath = join(createTemporaryDirectory("omog-plugin-install-"), "oh-my-openagent")
     mkdirSync(installPath, { recursive: true })
 
     const databasePath = join(pluginsHome, "installed_plugins.json")

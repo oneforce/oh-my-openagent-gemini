@@ -2,12 +2,16 @@ export const AGENT_NAME_MAP: Record<string, string> = {
   // Sisyphus variants → "sisyphus"
   omo: "sisyphus",
   OmO: "sisyphus",
+  omog: "sisyphus",
+  OmOG: "sisyphus",
   Sisyphus: "sisyphus",
   sisyphus: "sisyphus",
 
   // Prometheus variants → "prometheus"
   "OmO-Plan": "prometheus",
+  "OmOG-Plan": "prometheus",
   "omo-plan": "prometheus",
+  "omog-plan": "prometheus",
   "Planner-Sisyphus": "prometheus",
   "planner-sisyphus": "prometheus",
   "Prometheus (Planner)": "prometheus",

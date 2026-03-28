@@ -541,7 +541,7 @@ describe("migration maps", () => {
     expect(AGENT_NAME_MAP["omo"]).toBe("sisyphus")
     expect(AGENT_NAME_MAP["OmO"]).toBe("sisyphus")
     expect(AGENT_NAME_MAP["OmO-Plan"]).toBe("prometheus")
-    expect(AGENT_NAME_MAP["omo-plan"]).toBe("prometheus")
+    expect(AGENT_NAME_MAP["omog-plan"]).toBe("prometheus")
     expect(AGENT_NAME_MAP["Planner-Sisyphus"]).toBe("prometheus")
     expect(AGENT_NAME_MAP["plan-consultant"]).toBe("metis")
   })

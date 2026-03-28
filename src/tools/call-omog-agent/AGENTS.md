@@ -1,4 +1,4 @@
-# src/tools/call-omo-agent/ — Direct Agent Invocation Tool
+# src/tools/call-omog-agent/ — Direct Agent Invocation Tool
 
 **Generated:** 2026-03-06
 
@@ -32,7 +32,7 @@ Same two modes as delegate-task:
 
 | File | Purpose |
 |------|---------|
-| `tools.ts` | `createCallOmoAgent()` factory — validates agent, routes to executor |
+| `tools.ts` | `createCallOmogAgent()` factory — validates agent, routes to executor |
 | `background-executor.ts` | Routes to background or sync based on `run_in_background` |
 | `background-agent-executor.ts` | Launch via `BackgroundManager.launch()` |
 | `sync-executor.ts` | Synchronous session: create → send prompt → poll → fetch result |

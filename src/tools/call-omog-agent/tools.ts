@@ -56,7 +56,7 @@ function resolveModelAndFallbackChain(args: {
   }
 }
 
-export function createCallOmoAgent(
+export function createCallOmogAgent(
   ctx: PluginInput,
   backgroundManager: BackgroundManager,
   disabledAgents: string[] = [],

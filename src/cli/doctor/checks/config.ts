@@ -7,7 +7,7 @@ import { CHECK_IDS, CHECK_NAMES, PACKAGE_NAME } from "../constants"
 import type { CheckResult, DoctorIssue } from "../types"
 import { loadAvailableModelsFromCache } from "./model-resolution-cache"
 import { getModelResolutionInfoWithOverrides } from "./model-resolution"
-import type { OmoConfig } from "./model-resolution-types"
+import type { OmogConfig } from "./model-resolution-types"
 
 const USER_CONFIG_DIR = getOpenCodeConfigDir({ binary: "opencode" })
 const PROJECT_CONFIG_DIR = join(process.cwd(), ".opencode")
@@ -16,7 +16,7 @@ interface ConfigValidationResult {
   exists: boolean
   path: string | null
   valid: boolean
-  config: OmoConfig | null
+  config: OmogConfig | null
   errors: string[]
 }
 
@@ -38,7 +38,7 @@ function validateConfig(): ConfigValidationResult {
 
   try {
     const content = readFileSync(configPath, "utf-8")
-    const rawConfig = parseJsonc<OmoConfig>(content)
+    const rawConfig = parseJsonc<OmogConfig>(content)
     const schemaResult = OhMyOpenCodeConfigSchema.safeParse(rawConfig)
 
     if (!schemaResult.success) {
@@ -63,7 +63,7 @@ function validateConfig(): ConfigValidationResult {
   }
 }
 
-function collectModelResolutionIssues(config: OmoConfig): DoctorIssue[] {
+function collectModelResolutionIssues(config: OmogConfig): DoctorIssue[] {
   const issues: DoctorIssue[] = []
   const availableModels = loadAvailableModelsFromCache()
   const resolution = getModelResolutionInfoWithOverrides(config)

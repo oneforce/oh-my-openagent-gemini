@@ -153,7 +153,7 @@ describe("category-skill-reminder hook", () => {
     test("should NOT inject reminder if call_omo_agent is used", async () => {
       // given - sisyphus agent that uses call_omo_agent
       const hook = createHook()
-      const sessionID = "omo-agent-session"
+      const sessionID = "omog-agent-session"
       updateSessionAgent(sessionID, "Sisyphus")
 
       const output = { title: "", output: "result", metadata: {} }

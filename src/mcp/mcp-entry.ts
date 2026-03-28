@@ -2,7 +2,7 @@
  * MCP Server Entry Point for Gemini CLI Extension.
  * 
  * This is the TypeScript source that gets bundled into bridge/mcp-server.cjs.
- * It bridges OmO's built-in tools (LSP, AST-Grep, background tasks, session management)
+ * It bridges OmOG's built-in tools (LSP, AST-Grep, background tasks, session management)
  * into Gemini CLI via the MCP (Model Context Protocol) standard.
  */
 
@@ -11,7 +11,7 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js"
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 
 const server = new Server(
-  { name: "omo-tools", version: "3.11.0" },
+  { name: "omog-tools", version: "3.11.0" },
   { capabilities: { tools: {} } }
 )
 
@@ -127,7 +127,7 @@ server.setRequestHandler(
     return {
       content: [{
         type: "text",
-        text: `[OmO MCP] Tool "${name}" registered but not yet connected to implementation.\nArgs: ${JSON.stringify(args, null, 2)}`,
+        text: `[OmOG MCP] Tool "${name}" registered but not yet connected to implementation.\nArgs: ${JSON.stringify(args, null, 2)}`,
       }],
     }
   }
@@ -140,6 +140,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  process.stderr.write(`OmO MCP Server error: ${error.message}\n`)
+  process.stderr.write(`OmOG MCP Server error: ${error.message}\n`)
   process.exit(1)
 })

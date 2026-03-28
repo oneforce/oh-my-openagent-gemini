@@ -4,7 +4,7 @@ import {
 } from "./model-fallback-requirements"
 import type { InstallConfig } from "./types"
 
-import type { AgentConfig, CategoryConfig, GeneratedOmoConfig } from "./model-fallback-types"
+import type { AgentConfig, CategoryConfig, GeneratedOmogConfig } from "./model-fallback-types"
 import { applyOpenAiOnlyModelCatalog, isOpenAiOnlyAvailability } from "./openai-only-model-catalog"
 import { toProviderAvailability } from "./provider-availability"
 import {
@@ -15,7 +15,7 @@ import {
 	resolveModelFromChain,
 } from "./fallback-chain-resolution"
 
-export type { GeneratedOmoConfig } from "./model-fallback-types"
+export type { GeneratedOmogConfig } from "./model-fallback-types"
 
 const ZAI_MODEL = "zai-coding-plan/glm-4.7"
 
@@ -24,7 +24,7 @@ const SCHEMA_URL = "https://raw.githubusercontent.com/code-yeongyu/oh-my-openage
 
 
 
-export function generateModelConfig(config: InstallConfig): GeneratedOmoConfig {
+export function generateModelConfig(config: InstallConfig): GeneratedOmogConfig {
   const avail = toProviderAvailability(config)
   const hasAnyProvider =
     avail.native.claude ||
@@ -129,7 +129,7 @@ export function generateModelConfig(config: InstallConfig): GeneratedOmoConfig {
     }
   }
 
-  const generatedConfig: GeneratedOmoConfig = {
+  const generatedConfig: GeneratedOmogConfig = {
     $schema: SCHEMA_URL,
     agents,
     categories,

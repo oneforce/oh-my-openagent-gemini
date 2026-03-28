@@ -6,7 +6,7 @@ import {
   detectCurrentConfig,
   getOpenCodeVersion,
   isOpenCodeInstalled,
-  writeOmoConfig,
+  writeOmoggConfig,
 } from "./config-manager"
 import {
   SYMBOLS,
@@ -77,7 +77,7 @@ export async function runCliInstaller(args: InstallArgs, version: string): Promi
   )
 
   printStep(step++, totalSteps, `Writing ${PLUGIN_NAME} configuration...`)
-  const omoResult = writeOmoConfig(config)
+  const omoResult = writeOmoggConfig(config)
   if (!omoResult.success) {
     printError(`Failed: ${omoResult.error}`)
     return 1

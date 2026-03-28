@@ -24,13 +24,13 @@ const EXACT_ALIAS_RULES: ReadonlyArray<ExactAliasRule> = [
     aliasModelID: "gemini-3.1-pro-high",
     ruleID: "gemini-3.1-pro-tier-alias",
     canonicalModelID: "gemini-3.1-pro",
-    rationale: "OmO historically encoded Gemini tier selection in the model name instead of variant metadata.",
+    rationale: "OmOG historically encoded Gemini tier selection in the model name instead of variant metadata.",
   },
   {
     aliasModelID: "gemini-3.1-pro-low",
     ruleID: "gemini-3.1-pro-tier-alias",
     canonicalModelID: "gemini-3.1-pro",
-    rationale: "OmO historically encoded Gemini tier selection in the model name instead of variant metadata.",
+    rationale: "OmOG historically encoded Gemini tier selection in the model name instead of variant metadata.",
   },
   {
     aliasModelID: "gemini-3-pro-high",
@@ -48,7 +48,7 @@ const EXACT_ALIAS_RULES: ReadonlyArray<ExactAliasRule> = [
     aliasModelID: "claude-opus-4-6-thinking",
     ruleID: "claude-opus-4-6-thinking-legacy-alias",
     canonicalModelID: "claude-opus-4-6",
-    rationale: "OmO historically used a legacy compatibility suffix before models.dev shipped canonical thinking variants for newer Claude families.",
+    rationale: "OmOG historically used a legacy compatibility suffix before models.dev shipped canonical thinking variants for newer Claude families.",
   },
 ]
 

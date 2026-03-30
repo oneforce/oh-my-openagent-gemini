@@ -88,6 +88,7 @@ if (typeof globalThis.Bun === "undefined") {
 // src/mcp/mcp-entry.ts
 var import_server = require("@modelcontextprotocol/sdk/server/index.js");
 var import_stdio = require("@modelcontextprotocol/sdk/server/stdio.js");
+var import_types = require("@modelcontextprotocol/sdk/types.js");
 var server = new import_server.Server(
   { name: "omog-tools", version: "3.11.0" },
   { capabilities: { tools: {} } }
@@ -186,11 +187,11 @@ var TOOL_DEFINITIONS = [
   }
 ];
 server.setRequestHandler(
-  { method: "tools/list" },
+  import_types.ListToolsRequestSchema,
   async () => ({ tools: TOOL_DEFINITIONS })
 );
 server.setRequestHandler(
-  { method: "tools/call" },
+  import_types.CallToolRequestSchema,
   async (request) => {
     const { name, arguments: args } = request.params;
     return {
